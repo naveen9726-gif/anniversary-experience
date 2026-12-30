@@ -1,119 +1,94 @@
-# Interactive Indian Wedding Anniversary Experience
+# Royal South Indian Digital Wedding Invitation — Commercial Demo Template
 
-A mobile-first, heirloom-inspired Indian wedding anniversary storybook built with **HTML5, CSS3, HTML Canvas, and Vanilla JavaScript**. Designed for zero-dependency static hosting on **Vercel**.
+A luxurious, cinematic, mobile-first **South Indian Telugu digital wedding invitation website** built with **HTML5, CSS3, Vanilla JavaScript, and GSAP + ScrollTrigger**. Designed as a reusable zero-backend commercial template ready to deploy on **Vercel**, **Netlify**, or **Cloudflare Pages**.
 
-## Features & Scene Flow
+## Highlights & Experience Flow
 
-1. **Scene One — The Union of Two Souls**  
-   Full-portrait 9:16 presentation of the supplied wedding illustration with a pulsing antique-gold glow at the gap between the hands and an understated tap prompt below the knotted garments. Tapping hides the prompt and seamlessly transitions into the supplied 1080p hand-joining video (`playsinline`, no native controls, no loop, double-tap protected).
-2. **Scene Two — Grand Diwali-Style Fireworks Celebration**  
-   High-DPI HTML Canvas celebration featuring multi-wave rockets, golden chrysanthemum bursts, brocade crowns, double-ring peonies, emerald/crimson/amethyst/ivory shells, secondary crackling bursts, and flanking golden *anar* fountains (~6.2s). Includes adaptive DPR/particle caps, reduced-motion support, and graceful transition into the wedding photograph.
-3. **Scene Three — Where It All Began**  
-   Gradual album-style reveal of the couple's wedding photograph inside an antique gold frame, paired with *"Seven steps. Two souls. One lifetime."*, names, date, location, and *"Discover Our Journey"*.
-4. **Scene Four — Chapters of Their Married Life**  
-   Displays **one milestone folio card at a time** with horizontal touch swipe, previous/next controls, dot indicators, and a full-screen interactive memory view with unique animations:
-   - *Our Little Blessing* (`cradle`) — gentle rocking cradle & golden light reveal
-   - *Our Dream Home* (`doors`) — 3D double wooden doors parting open with marigold toran
-   - *Our First Ride* (`reveal`) — warm diagonal headlight sweep reveal
-   - *Countless Little Memories* (`album`) — multi-photo keepsake album viewer
-   - Supports unlimited custom enabled/disabled milestones via `config.js`
-5. **Scene Five — Every Second, Together**  
-   Timezone- and leap-year-accurate **cumulative** elapsed counters (total completed calendar years & months, plus total elapsed days, hours, minutes, and live-ticking seconds) presented as an emotional serif ledger.
-6. **Scene Six — A Letter From the Heart**  
-   Ivory envelope with embossed deep-red wax seal featuring the couple's initials. Tapping releases the seal, folds open the flap, drifts gentle golden motes & jasmine petals, reveals the personalized letter, and provides **Replay Our Story** and **Share on WhatsApp** buttons.
+1. **Opening Royal Carved Wooden Doors**  
+   Full-screen symmetrical Dravidian rosewood & antique-gold carved double doors featuring *"Together with our families"*, golden mandala monogram (`A & S`), *"You are cordially invited"*, and **Open Invitation**. Tapping rings a resonant brass temple bell, bursts golden particles & flower petals, swings both doors outward in 3D perspective to reveal a glowing golden wedding mandap, begins soft instrumental Indian wedding music (Raga Mohanam flute & tanpura), and transitions seamlessly into the invitation.
+2. **Main Wedding Announcement (Hero)**  
+   Full-screen heritage courtyard couple photograph with staggered calligraphy reveals (*"Two hearts. Two families. One beautiful beginning."*, **Arjun & Sravani**, 14 February 2027, Vijayawada, Andhra Pradesh), golden borders, subtle floating petals, and scroll indicator.
+3. **Divine Blessings**  
+   Sacred Lord Ganesha illustration framed by softly flickering brass *kuthuvilakku* lamps and proper Telugu typography (`శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు`).
+4. **Meet the Bride & Groom**  
+   Ornamental golden arch portrait frames for **Arjun Varma** and **Sravani Rao**. On scroll, the groom glides in from the left, the bride from the right, and the golden union crest blooms between them.
+5. **Meet Our Families**  
+   Warm editorial non-card sections introducing **The Varma Family** and **The Rao Family** with heirloom crest folios (ready to swap for real family photographs), parents' names, and heartfelt invitation notes.
+6. **Our Beautiful Moments (Gallery + Swipe Lightbox)**  
+   Six-item editorial gallery with subtle scroll parallax and a full-screen lightbox supporting touch swipe, keyboard navigation (`←`, `→`, `Esc`), captions, and slide counters.
+7. **Wedding Celebrations (Themed Vertical Timeline)**  
+   Five distinct ceremonies connected by a scroll-drawing golden spine:
+   - **Haldi Ceremony** (12 Feb 2027 | 10:00 AM) — Turmeric yellow & marigolds
+   - **Mehendi Ceremony** (12 Feb 2027 | 5:00 PM) — Emerald green & henna motifs
+   - **Sangeet Night** (13 Feb 2027 | 7:00 PM) — Royal plum purple & golden lighting
+   - **Wedding Ceremony** (14 Feb 2027 | 10:30 AM) — Royal maroon, jasmine garlands & temple gold
+   - **Reception** (14 Feb 2027 | 7:00 PM) — Ivory & antique gold
+8. **Live Wedding Countdown (IST)**  
+   Real-time Indian Standard Time (`+05:30`) countdown inside ornamental frames with graceful post-wedding completion handling.
+9. **Wedding Venue**  
+   **Grand Royal Convention Hall**, Vijayawada, Andhra Pradesh, with **Get Directions** (marked demo Google Maps destination), **Add to Calendar** (downloads a real `.ics` file), and **Share Invitation** (native Web Share API with copy-link fallback).
+10. **Traditional Printable Wedding Card & Envelope**  
+    Maroon & gold envelope with embossed wax seal that opens smoothly on scroll or tap to reveal the invitation card. Includes **Download Wedding Card** (generates and downloads a real **1400×1960 high-resolution printable PNG** directly from `config.js`) and **Share on WhatsApp**.
+11. **Grand Finale**  
+    Romantic closing view beneath glowing diyas and drifting petals with *"Your presence will make our celebration complete."*, *"With love, Arjun & Sravani"*, and a **Replay Invitation** button.
 
-## Folder Structure
+## Project Structure
 
 ```text
-├── index.html      # Semantic HTML5 shell & editorial serif typography
-├── style.css       # Master ivory/gold/crimson theme & scene animations
-├── config.js       # Centralized celebrationConfig & ASSET_MANIFEST
-├── fireworks.js    # Canvas Diwali fireworks engine + ambient letter particles
-├── script.js       # Scene state machine, video sync, counter, milestones & letter
-├── README.md       # Documentation
+├── index.html          # Semantic HTML5 layout, Open Graph tags, Google Fonts & Telugu script
+├── style.css           # Royal maroon/gold/ivory/emerald theme, 3D doors & responsive layout
+├── script.js           # Config hydration, GSAP choreography, audio synth, lightbox, ICS & PNG card export
+├── config.js           # Centralized customer customization configuration
+├── README.md           # Documentation & white-label guide
 └── assets/
-    ├── Gemini_Generated_Image_ff5674af14635a3d.png                # Supplied (1512×2688, 9:16)
-    └── Animating_wedding_illustration_h…_c3f9d934_1080p.mp4       # Supplied (1080×1920, 4.011s)
+    ├── images/         # Couple portraits, gallery photos, mandap, Ganesha, event vignettes, venue & doors
+    ├── audio/          # Optional drop-in MP3 files (bell & instrumental wedding music)
+    ├── videos/         # Optional video assets (contains union-preview.mp4)
+    └── cards/          # Optional prebuilt printable PDF/PNG/SVG wedding card
 ```
 
-## Running Locally
+## Customizing for a New Customer
 
-Because the experience loads media assets and optional images cleanly over HTTP, serve the folder with any static server (do not rely on `file://` for mobile/video testing):
+Almost every detail can be updated **without touching `index.html`, `style.css`, or `script.js`**:
+
+1. **Edit `config.js`** (`window.WEDDING_CONFIG`):
+   - `theme`: Override `maroon`, `gold`, `ivory`, `emerald`, and text tones.
+   - `couple`: Names, monogram, parents' lines, `weddingDateISO` (include `+05:30` for IST), display date, time, and city.
+   - `opening`, `hero`, `blessings`, `coupleSection`, `families`: Text messages and image paths.
+   - `gallery.items`: Add, remove, or reorder the 6 photographs with captions and categories.
+   - `events.items`: Modify ceremony names, dates, times, dress codes, venue spaces, and `theme` (`haldi`, `mehendi`, `sangeet`, `wedding`, `reception`).
+   - `venue`: Replace `mapsUrl` with the customer's exact Google Maps link and set `mapsIsDemo: false` to hide the demo disclaimer note.
+   - `weddingCard`: Leave `usePrebuiltFile: false` for automatic high-res PNG generation from `config.js`, OR set `usePrebuiltFile: true` and point `prebuiltFile` to a custom PDF/PNG inside `assets/cards/`.
+   - `audio`: Leave `bellSrc: null` and `musicSrc: null` to use the built-in Web Audio API temple bell + Raga Mohanam instrumental synthesizer, OR drop royalty-free MP3 files in `assets/audio/` and reference them here.
+2. **Replace Sample Assets**:
+   - Swap `assets/images/groom-family-folio.svg` and `bride-family-folio.svg` with real family photographs (4:3 ratio recommended).
+   - Swap `assets/images/event-*.svg`, `venue-hall.svg`, `mandap-reveal.svg`, `ganesha-blessing.svg`, or `royal-door-panel.svg` with customer photography/artwork as desired.
+   - Replace `assets/images/hero-couple.jpg`, `groom-portrait.jpg`, `bride-portrait.jpg`, and `gallery-2-engagement.jpg` with the couple's actual photos.
+3. **Update Open Graph Tags in `index.html`** (for WhatsApp previews):  
+   WhatsApp link crawlers do not run JavaScript, so update the static `<meta property="og:title">`, `<meta property="og:description">`, and `<meta property="og:image">` (use an absolute HTTPS URL once deployed) for each customer.
+
+## Local Preview
+
+Serve the folder over HTTP (avoid `file://` for optimal font/audio/canvas export behavior):
 
 ```bash
-# Option 1: Node.js
+# Node.js
 npx serve .
 
-# Option 2: Python
+# Python
 python -m http.server 8000
 ```
 
-Then open `http://localhost:3000` (or `http://localhost:8000`) in your browser.
+## Deploying (Zero Backend)
 
-## Personalizing for Another Couple
+- **Vercel**: Import the repo with Framework Preset *Other*, blank build command, and output directory `.`.
+- **Netlify**: Drag-and-drop the folder or connect the repo with publish directory `.`.
+- **Cloudflare Pages**: Connect the repo with no build command and output directory `.`.
 
-Edit **`config.js`** — all couple-specific content lives inside `window.celebrationConfig`:
+## Accessibility & Performance
 
-- `couple.brideName`, `couple.groomName`, `couple.initials`
-- `couple.weddingDateTime` (ISO local wall-clock time, e.g. `'2001-11-25T10:30:00'`)
-- `couple.timezone` (IANA timezone, e.g. `'Asia/Kolkata'`)
-- `couple.weddingDateLabel` & `couple.weddingLocation` (leave empty to hide location)
-- `opening.fireworksTriggerSeconds` (set to a timestamp in seconds to ignite fireworks right as the hands touch, or `null` to trigger on the video's `ended` event)
-- `fireworks.durationMs` (recommended `5000`–`7000`)
-- `letter.greeting`, `letter.paragraphs`, `letter.signOff`, `letter.anniversaryGreeting`
-- `share.message` (WhatsApp share copy; the deployed URL is appended automatically)
-- `showPlaceholderHints` (set to `false` before publishing if any optional photo is omitted)
-
-### Optional Audio
-
-No audio files are fabricated. If you add real audio files to `assets/` (e.g. `assets/fireworks-crackers.mp3`), configure `audio.fireworksSrc` in `config.js`. The supplied opening video's embedded audio track plays after the visitor taps (with a mute toggle in the top-right corner).
-
-## Adding or Replacing Photographs & Illustrations
-
-Drop your files directly into `assets/` using the recommended filenames below (no HTML/JS edits required; missing files gracefully display heirloom ivory placeholder plates):
-
-| File | Purpose |
-| --- | --- |
-| `wedding-photo.webp` | Couple's wedding portrait (4:5 portrait recommended) |
-| `wedding-frame.webp` | Optional transparent antique gold frame overlay |
-| `baby-cradle.webp` | Flower-decorated traditional Indian baby cradle illustration |
-| `child-photo.webp` | Child or family welcome photograph |
-| `home-door.webp` | Traditional wooden doors with mango leaves & marigolds |
-| `home-photo.webp` | Home or housewarming celebration photograph |
-| `first-vehicle.webp` | Decorated family car or bike illustration |
-| `vehicle-photo.webp` | Couple with their first vehicle |
-| `family-photo.webp` | Family memories photo (*Countless Little Memories*) |
-| `lifetime.webp` | Optional background illustration for Scene 5 |
-| `couple-photo.webp` | Current couple portrait for Scene 5 background / album |
-| `letter.webp` | Optional floral paper accent for Scene 6 |
-
-## Configuring Milestones
-
-Inside `celebrationConfig.milestones`, add, reorder, or toggle items with `enabled: true | false`. Only enabled milestones are shown.
-
-```js
-{
-  id: 'family-vacation',
-  enabled: true,
-  chapterLabel: 'Chapter V',
-  title: 'Our First Holiday',
-  date: '12 May 2016',
-  shortDescription: 'Mountain air and endless chai.',
-  message: 'Your personal story here...',
-  illustration: 'assets/vacation-art.webp',
-  photos: [
-    { src: 'assets/vacation-1.webp', caption: 'Sunrise in Darjeeling' }
-  ],
-  tapHint: 'Tap to open this memory',
-  animationType: 'fade' // 'cradle' | 'doors' | 'reveal' | 'album' | 'fade'
-}
-```
-
-## Deploying to Vercel
-
-1. Push this folder (including `assets/`) to a GitHub/GitLab/Bitbucket repository, **or** run `npx vercel` directly from the project folder.
-2. In Vercel, keep defaults:
-   - **Framework Preset:** Other
-   - **Build Command:** *(leave empty)*
-   - **Output Directory:** `.` (root)
-3. Deploy. Vercel will serve the static experience globally over HTTPS, including the Unicode video filename (`%E2%80%A6`).
+- Mobile-first responsive CSS with zero horizontal scrolling (`overflow-x: clip`).
+- Lazy loading and async decoding on below-the-fold images.
+- Full support for `prefers-reduced-motion`.
+- Keyboard-accessible lightbox and envelope controls.
+- Graceful CSS/JS fallbacks if GSAP CDN is unavailable.
