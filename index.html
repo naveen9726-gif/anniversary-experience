@@ -1,359 +1,854 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#F7F0E1">
-  <meta name="description" content="An interactive, animated Indian wedding anniversary storybook celebrating a lifetime together.">
-  <title>An Interactive Indian Wedding Anniversary</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#650D1B" />
 
-  <!-- Open Graph hints for WhatsApp / Instagram previews -->
-  <meta property="og:title" content="Every Second, Together — An Anniversary Story">
-  <meta property="og:description" content="Tap to unite two souls and step through the chapters of a lifetime together.">
-  <meta property="og:type" content="website">
+  <title>Arjun &amp; Sravani — Wedding Invitation | 14 February 2027</title>
+  <meta name="description" content="With the blessings of our families, you are cordially invited to celebrate the wedding of Arjun Varma &amp; Sravani Rao on 14 February 2027 in Vijayawada, Andhra Pradesh." />
 
-  <!-- Refined editorial serif typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Open Graph / WhatsApp Link Preview Metadata (Update static values per customer) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="Arjun &amp; Sravani Wedding" />
+  <meta property="og:title" content="Arjun &amp; Sravani — You Are Cordially Invited" />
+  <meta property="og:description" content="Together with our families, we invite you to celebrate our wedding on 14 February 2027 at Grand Royal Convention Hall, Vijayawada." />
+  <meta property="og:image" content="assets/images/hero-couple.jpg" />
+  <meta property="og:image:alt" content="Arjun &amp; Sravani — Traditional South Indian Wedding Invitation" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Arjun &amp; Sravani — Wedding Invitation" />
+  <meta name="twitter:description" content="14 February 2027 · Grand Royal Convention Hall, Vijayawada" />
+  <meta name="twitter:image" content="assets/images/hero-couple.jpg" />
 
-  <!-- Preload critical opening artwork -->
-  <link rel="preload" as="image" href="assets/Gemini_Generated_Image_ff5674af14635a3d.png">
+  <!-- Google Fonts: Romantic Calligraphy, Luxurious Serif, Clean UI & Authentic Telugu Rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Telugu:wght@400;500;600;700&family=Cinzel:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- GSAP & ScrollTrigger (Deferred for fast mobile paint; graceful fallback if offline) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
 </head>
-<body>
-  <main class="storybook-viewport" id="storybookViewport" aria-live="polite">
-    <!-- Centered portrait storybook stage (full bleed on mobile, framed heirloom folio on desktop) -->
-    <div class="storybook-stage" id="storybookStage">
+<body class="doors-locked">
 
-      <!-- Subtle global paper grain & warm vignette layer -->
-      <div class="paper-texture" aria-hidden="true"></div>
+  <!-- ========================================================================
+       GLOBAL AMBIENT LAYERS (Petals Canvas & Floating Music Control)
+       ======================================================================== -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
-      <!-- Subtle unobtrusive sound toggle (appears once user enters the story) -->
-      <button type="button" class="audio-toggle" id="audioToggle" aria-label="Mute audio" hidden>
-        <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+  <button
+    id="audio-toggle"
+    class="audio-toggle"
+    type="button"
+    aria-label="Mute or unmute background wedding music"
+    aria-pressed="false"
+    hidden
+  >
+    <span class="audio-toggle__rings" aria-hidden="true"></span>
+    <svg class="audio-icon audio-icon--on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg class="audio-icon audio-icon--off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <span class="sr-only" id="audio-toggle-label">Mute music</span>
+  </button>
+
+  <!-- Subtle Toast Notification (Copy link / Calendar / Download feedback) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ========================================================================
+       SECTION 1: OPENING CINEMATIC EXPERIENCE (ROYAL CARVED DOORS)
+       ======================================================================== -->
+  <section id="door-overlay" class="door-scene" aria-label="Opening Royal Wedding Doors">
+    <!-- Mandap revealed smoothly behind the parting doors -->
+    <div class="door-scene__mandap" aria-hidden="true">
+      <img
+        id="mandap-reveal-img"
+        src="assets/images/mandap-reveal.svg"
+        alt=""
+        class="door-scene__mandap-img"
+        decoding="async"
+      />
+      <div class="door-scene__mandap-glow"></div>
+      <div class="door-scene__mandap-veil"></div>
+    </div>
+
+    <!-- Temple doorway outer stone/gold frame -->
+    <div class="door-frame-arch" aria-hidden="true"></div>
+
+    <!-- 3D Swing Double Doors -->
+    <div class="doors-stage" aria-hidden="true">
+      <div class="door-panel door-panel--left" id="door-left">
+        <div class="door-panel__art">
+          <img id="door-img-left" src="assets/images/royal-door-panel.svg" alt="" />
+          <div class="door-panel__fallback"></div>
+          <div class="door-panel__engraving"></div>
+        </div>
+        <div class="door-panel__edge"></div>
+      </div>
+
+      <div class="door-panel door-panel--right" id="door-right">
+        <div class="door-panel__art door-panel__art--mirror">
+          <img id="door-img-right" src="assets/images/royal-door-panel.svg" alt="" />
+          <div class="door-panel__fallback"></div>
+          <div class="door-panel__engraving"></div>
+        </div>
+        <div class="door-panel__edge"></div>
+      </div>
+
+      <!-- Subtle golden light seam behind the closed doors -->
+      <div class="door-seam-glow" id="door-seam-glow"></div>
+    </div>
+
+    <!-- Opening Invitation Typography Overlay -->
+    <div class="door-content" id="door-content">
+      <div class="door-content__ornament" aria-hidden="true">
+        <svg viewBox="0 0 180 28" class="ornament-svg">
+          <path d="M2 14 H62 M118 14 H178" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+          <path d="M90 2 C95 8 102 10 108 14 C102 18 95 20 90 26 C85 20 78 18 72 14 C78 10 85 8 90 2 Z" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="90" cy="14" r="3" fill="currentColor" />
+          <circle cx="64" cy="14" r="1.8" fill="currentColor" opacity="0.8" />
+          <circle cx="116" cy="14" r="1.8" fill="currentColor" opacity="0.8" />
         </svg>
-        <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
+      </div>
+
+      <p class="door-content__top" id="open-top-line">Together with our families</p>
+
+      <div class="door-monogram-seal" id="door-monogram-seal">
+        <div class="door-monogram-seal__halo" aria-hidden="true"></div>
+        <div class="door-monogram-seal__ring" aria-hidden="true">
+          <svg viewBox="0 0 220 220" class="mandala-ring-svg">
+            <circle cx="110" cy="110" r="102" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.7" />
+            <circle cx="110" cy="110" r="93" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.9" />
+            <circle cx="110" cy="110" r="84" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.6" />
+            <g class="mandala-petals" opacity="0.85"></g>
+          </svg>
+        </div>
+        <span class="door-monogram-seal__text" id="open-monogram">A &amp; S</span>
+      </div>
+
+      <p class="door-content__bottom" id="open-bottom-line">You are cordially invited</p>
+
+      <button type="button" id="open-invitation-btn" class="royal-btn royal-btn--open">
+        <span class="royal-btn__shimmer" aria-hidden="true"></span>
+        <span class="royal-btn__label" id="open-btn-label">Open Invitation</span>
       </button>
+    </div>
 
-      <!-- ================================================================
-           SCENE 1: OPENING UNION (Initial Illustration + Hand-Joining Video)
-           ================================================================ -->
-      <section class="scene scene-opening is-active" id="sceneOpening" data-scene="opening" aria-label="The union of two souls">
-        <div class="union-stage-backdrop" aria-hidden="true"></div>
-        <div class="union-media-frame" id="unionMediaFrame">
-          <!-- Exact 9:16 portrait container ensuring identical position & scale for image and video -->
-          <img
-            id="openingImage"
-            class="union-media union-image"
-            alt="Bride and groom's hands reaching toward each other beneath garlands and brass bells, with their red and ivory wedding garments tied together"
-            decoding="async"
-            draggable="false"
-          >
-          <video
-            id="openingVideo"
-            class="union-media union-video"
-            playsinline
-            webkit-playsinline
-            preload="auto"
-            disablepictureinpicture
-            disableremoteplayback
-            aria-hidden="true"
-          ></video>
+    <!-- Burst Particles Canvas exclusively for the dramatic door-opening reveal -->
+    <canvas id="opening-burst-canvas" aria-hidden="true"></canvas>
+  </section>
 
-          <!-- Subtle golden glow centered at the gap between the hands -->
-          <div class="hands-glow" id="handsGlow" aria-hidden="true">
-            <span class="hands-glow-core"></span>
-            <span class="hands-glow-ring"></span>
-            <span class="hands-glow-ring delay"></span>
-          </div>
+  <!-- ========================================================================
+       MAIN INVITATION EXPERIENCE
+       ======================================================================== -->
+  <main id="invitation-main" class="invitation-main" aria-hidden="true">
 
-          <!-- Invisible tap area spanning the hands -->
-          <button
-            type="button"
-            class="hands-hotspot"
-            id="handsHotspot"
-            aria-label="Tap to unite two souls"
-          ></button>
+    <!-- ----------------------------------------------------------------------
+         SECTION 2: MAIN WEDDING ANNOUNCEMENT (FULL-SCREEN HERO)
+         ---------------------------------------------------------------------- -->
+    <section id="hero" class="hero-section">
+      <div class="hero-section__media" data-parallax-speed="0.22">
+        <img
+          id="hero-couple-img"
+          src="assets/images/hero-couple.jpg"
+          alt="Arjun and Sravani in traditional South Indian wedding attire"
+          class="hero-section__img"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="hero-section__overlay" aria-hidden="true"></div>
+      </div>
 
-          <!-- Elegant instruction placed in the open ivory area below the knot -->
-          <div class="opening-instruction" id="openingInstruction">
-            <p class="opening-quote" id="openingPromptTop">Every beautiful journey begins with a moment...</p>
-            <button type="button" class="opening-cta" id="openingTapButton">
-              <span class="ornament-dash" aria-hidden="true"></span>
-              <span id="openingPromptAction">Tap to unite two souls</span>
-              <span class="ornament-dash" aria-hidden="true"></span>
-            </button>
-          </div>
+      <!-- Subtle decorative jasmine & golden corner filigree -->
+      <div class="hero-section__border" aria-hidden="true">
+        <span class="corner-flourish corner-flourish--tl"></span>
+        <span class="corner-flourish corner-flourish--tr"></span>
+        <span class="corner-flourish corner-flourish--bl"></span>
+        <span class="corner-flourish corner-flourish--br"></span>
+      </div>
+
+      <div class="hero-section__content">
+        <p class="hero-section__eyebrow hero-stagger" id="hero-eyebrow">Shubha Muhurtham</p>
+        <p class="hero-section__tagline hero-stagger" id="hero-tagline">
+          Two hearts. Two families. One beautiful beginning.
+        </p>
+
+        <h1 class="hero-section__names hero-stagger" id="hero-couple-title">Arjun &amp; Sravani</h1>
+
+        <div class="hero-section__divider hero-stagger" aria-hidden="true">
+          <svg viewBox="0 0 240 24" class="divider-svg">
+            <path d="M4 12 H96 M144 12 H236" stroke="currentColor" stroke-width="0.9" opacity="0.85" />
+            <path d="M120 2 L129 12 L120 22 L111 12 Z" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="120" cy="12" r="2.8" fill="currentColor" />
+            <circle cx="101" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="139" cy="12" r="1.5" fill="currentColor" />
+          </svg>
         </div>
-      </section>
 
-      <!-- ================================================================
-           SCENE 2: GRAND DIWALI-STYLE FIREWORKS CELEBRATION
-           ================================================================ -->
-      <section class="scene scene-fireworks" id="sceneFireworks" data-scene="fireworks" aria-label="Celebration fireworks" aria-hidden="true">
-        <div class="fireworks-sky" id="fireworksSky" aria-hidden="true"></div>
-        <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
-      </section>
+        <p class="hero-section__date hero-stagger" id="hero-date">14 February 2027</p>
+        <p class="hero-section__location hero-stagger" id="hero-location">Vijayawada, Andhra Pradesh</p>
+      </div>
 
-      <!-- ================================================================
-           SCENE 3: WHERE IT ALL BEGAN (Wedding Photograph Reveal)
-           ================================================================ -->
-      <section class="scene scene-wedding" id="sceneWedding" data-scene="wedding" aria-label="Where it all began" aria-hidden="true">
-        <div class="scene-scroll">
-          <div class="scene-inner wedding-inner">
-            <!-- Delicate top ornamental crest -->
-            <div class="chapter-crest" aria-hidden="true">
-              <span class="crest-line"></span>
-              <svg viewBox="0 0 36 18" width="36" height="18" class="crest-lotus" fill="none">
-                <path d="M18 2C15.5 7 13.5 10 18 15C22.5 10 20.5 7 18 2Z" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M18 15C13 13 9.5 10 8 5.5C12.5 7 15.5 9.8 18 15Z" stroke="currentColor" stroke-width="1.1"/>
-                <path d="M18 15C23 13 26.5 10 28 5.5C23.5 7 20.5 9.8 18 15Z" stroke="currentColor" stroke-width="1.1"/>
-                <path d="M2 15.5Q10 14 18 16Q26 14 34 15.5" stroke="currentColor" stroke-width="0.9"/>
-              </svg>
-              <span class="crest-line"></span>
-            </div>
+      <a href="#blessings" class="scroll-indicator hero-stagger" aria-label="Scroll down to Divine Blessings">
+        <span class="scroll-indicator__text" id="hero-scroll-hint">Scroll to celebrate</span>
+        <span class="scroll-indicator__track" aria-hidden="true">
+          <span class="scroll-indicator__dot"></span>
+        </span>
+      </a>
+    </section>
 
-            <!-- Antique gold framed wedding photograph -->
-            <figure class="wedding-frame-wrap reveal-stagger">
-              <div class="gold-frame" id="weddingPhotoContainer">
-                <!-- Populated dynamically with image or heirloom placeholder plate -->
-              </div>
-              <img id="weddingFrameOverlay" class="wedding-frame-overlay" alt="" aria-hidden="true" hidden>
-            </figure>
+    <!-- ----------------------------------------------------------------------
+         SECTION 3: DIVINE BLESSINGS (LORD GANESHA & TELUGU INVOCATION)
+         ---------------------------------------------------------------------- -->
+    <section id="blessings" class="section blessings-section">
+      <div class="mandala-bg mandala-bg--center" aria-hidden="true"></div>
+      <div class="floral-garland floral-garland--top" aria-hidden="true"></div>
 
-            <!-- Poetic headline -->
-            <h1 class="wedding-quote reveal-stagger" id="weddingQuote"></h1>
-
-            <div class="gold-divider reveal-stagger" aria-hidden="true">
-              <span></span><i></i><span></span>
-            </div>
-
-            <!-- Couple identity -->
-            <div class="wedding-meta reveal-stagger">
-              <p class="couple-names" id="weddingCoupleNames"></p>
-              <p class="wedding-date" id="weddingDate"></p>
-              <p class="wedding-location" id="weddingLocation"></p>
-            </div>
-
-            <button type="button" class="heirloom-btn reveal-stagger" id="discoverJourneyBtn">
-              <span id="discoverJourneyLabel">Discover Our Journey</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SCENE 4: THE CHAPTERS OF THEIR MARRIED LIFE (Single Card at a Time)
-           ================================================================ -->
-      <section class="scene scene-milestones" id="sceneMilestones" data-scene="milestones" aria-label="Chapters of their married life" aria-hidden="true">
-        <div class="scene-scroll milestones-scroll">
-          <div class="milestones-header">
-            <p class="eyebrow">Chapters of Our Life</p>
-            <p class="chapter-counter" id="chapterCounter">I / IV</p>
-          </div>
-
-          <!-- Single visible milestone folio card -->
-          <div class="milestone-stage" id="milestoneStage">
-            <div class="milestone-card-slot" id="milestoneCardSlot" aria-live="polite">
-              <!-- Active single card injected by script.js -->
-            </div>
-          </div>
-
-          <!-- Subtle previous / next navigation + dots -->
-          <div class="milestone-controls">
-            <button type="button" class="nav-arrow" id="milestonePrev" aria-label="Previous chapter">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <div class="milestone-dots" id="milestoneDots" role="tablist" aria-label="Select chapter"></div>
-            <button type="button" class="nav-arrow" id="milestoneNext" aria-label="Next chapter">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-          </div>
-
-          <button type="button" class="heirloom-btn subtle-btn" id="continueStoryBtn">
-            Continue Our Story
-          </button>
-        </div>
-      </section>
-
-      <!-- Full-screen Milestone Detail Overlay (Scene 4B) -->
-      <section class="scene scene-milestone-detail" id="sceneMilestoneDetail" data-scene="milestone-detail" aria-label="Milestone memory" aria-hidden="true">
-        <div class="detail-topbar">
-          <button type="button" class="detail-back-btn" id="detailBackBtn">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6"></polyline>
+      <div class="container container--narrow blessings-content">
+        <div class="brass-lamps-stage reveal-up" aria-hidden="true">
+          <div class="brass-lamp brass-lamp--left">
+            <svg viewBox="0 0 80 120" class="lamp-svg">
+              <ellipse cx="40" cy="108" rx="22" ry="6" fill="url(#goldGrad)" />
+              <rect x="35" y="54" width="10" height="54" rx="4" fill="url(#goldGrad)" />
+              <ellipse cx="40" cy="82" rx="13" ry="3.5" fill="url(#goldGradLight)" />
+              <path d="M18 46 Q40 66 62 46 Q56 38 40 38 Q24 38 18 46 Z" fill="url(#goldGrad)" />
+              <ellipse cx="40" cy="44" rx="18" ry="4" fill="#3E0610" opacity="0.45" />
+              <path class="lamp-flame" d="M40 16 C47 26 48 35 40 42 C32 35 33 26 40 16 Z" fill="url(#flameGrad)" />
+              <circle class="lamp-halo" cx="40" cy="30" r="18" fill="url(#haloGrad)" />
             </svg>
-            <span>Back</span>
-          </button>
-          <span class="detail-chapter-label" id="detailChapterLabel"></span>
-        </div>
-        <div class="scene-scroll detail-scroll">
-          <div class="detail-inner" id="detailInner">
-            <!-- Populated dynamically with signature animation & actual photograph(s) -->
+          </div>
+
+          <figure class="ganesha-medallion">
+            <div class="ganesha-medallion__frame" aria-hidden="true"></div>
+            <img
+              id="ganesha-img"
+              src="assets/images/ganesha-blessing.svg"
+              alt="Lord Ganesha auspicious illustration"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <div class="brass-lamp brass-lamp--right">
+            <svg viewBox="0 0 80 120" class="lamp-svg">
+              <ellipse cx="40" cy="108" rx="22" ry="6" fill="url(#goldGrad)" />
+              <rect x="35" y="54" width="10" height="54" rx="4" fill="url(#goldGrad)" />
+              <ellipse cx="40" cy="82" rx="13" ry="3.5" fill="url(#goldGradLight)" />
+              <path d="M18 46 Q40 66 62 46 Q56 38 40 38 Q24 38 18 46 Z" fill="url(#goldGrad)" />
+              <ellipse cx="40" cy="44" rx="18" ry="4" fill="#3E0610" opacity="0.45" />
+              <path class="lamp-flame lamp-flame--delay" d="M40 16 C47 26 48 35 40 42 C32 35 33 26 40 16 Z" fill="url(#flameGrad)" />
+              <circle class="lamp-halo" cx="40" cy="30" r="18" fill="url(#haloGrad)" />
+            </svg>
           </div>
         </div>
-      </section>
 
-      <!-- ================================================================
-           SCENE 5: EVERY SECOND, TOGETHER (Cumulative Counter)
-           ================================================================ -->
-      <section class="scene scene-counter" id="sceneCounter" data-scene="counter" aria-label="Every second together" aria-hidden="true">
-        <div class="counter-backdrop" id="counterBackdrop" aria-hidden="true"></div>
-        <div class="counter-veil" aria-hidden="true"></div>
-        <div class="scene-scroll counter-scroll">
-          <div class="scene-inner counter-inner">
-            <div class="chapter-crest light-crest" aria-hidden="true">
-              <span class="crest-line"></span>
-              <span class="crest-diamond"></span>
-              <span class="crest-line"></span>
-            </div>
+        <p class="telugu-invocation reveal-up" lang="te" id="blessings-telugu">
+          శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు
+        </p>
 
-            <h2 class="counter-heading" id="counterHeading">Every Second, Together</h2>
-            <p class="counter-since" id="counterSince"></p>
+        <div class="gold-lotus-divider reveal-up" aria-hidden="true">
+          <svg viewBox="0 0 180 28" class="lotus-svg">
+            <path d="M4 14 H64 M116 14 H176" stroke="currentColor" stroke-width="0.9" opacity="0.65" />
+            <path d="M90 4 C95 10 96 18 90 23 C84 18 85 10 90 4 Z" fill="currentColor" opacity="0.9" />
+            <path d="M90 23 C79 22 72 15 74 10 C80 12 85 16 90 23 Z" fill="none" stroke="currentColor" stroke-width="1.1" />
+            <path d="M90 23 C101 22 108 15 106 10 C100 12 95 16 90 23 Z" fill="none" stroke="currentColor" stroke-width="1.1" />
+          </svg>
+        </div>
 
-            <!-- Sculpted poetic ledger (NOT dashboard widgets) -->
-            <div class="counter-ledger" id="counterLedger">
-              <div class="counter-hero">
-                <span class="counter-value hero-value" id="countYears">0</span>
-                <span class="counter-label hero-label">years together</span>
+        <p class="blessings-message reveal-up" id="blessings-message">
+          With the blessings of the Almighty and our beloved elders, we invite you to celebrate the beginning of our new journey.
+        </p>
+
+        <p class="blessings-subnote reveal-up" id="blessings-subnote">
+          Subhamastu · May every step ahead be auspicious
+        </p>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECTION 4: MEET THE BRIDE & GROOM (OPPOSING PORTRAIT REVEAL + UNION)
+         ---------------------------------------------------------------------- -->
+    <section id="couple" class="section couple-section">
+      <div class="temple-arch-bg" aria-hidden="true"></div>
+
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="section-eyebrow" id="couple-eyebrow">The Wedding Couple</p>
+          <h2 class="section-title" id="couple-title">Meet the Bride &amp; Groom</h2>
+          <div class="section-ornament" aria-hidden="true"></div>
+        </header>
+
+        <div class="couple-showcase" id="couple-showcase">
+          <!-- Groom Portrait (Enters from left) -->
+          <article class="portrait-feature portrait-feature--groom" id="groom-feature">
+            <div class="ornate-frame">
+              <div class="ornate-frame__inner">
+                <img
+                  id="groom-portrait-img"
+                  src="assets/images/groom-portrait.jpg"
+                  alt="Portrait of groom Arjun Varma"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-
-              <div class="counter-hairline" aria-hidden="true"></div>
-
-              <dl class="counter-lines">
-                <div class="counter-row">
-                  <dt class="counter-label">months together</dt>
-                  <dd class="counter-value" id="countMonths">0</dd>
-                </div>
-                <div class="counter-row">
-                  <dt class="counter-label">days together</dt>
-                  <dd class="counter-value" id="countDays">0</dd>
-                </div>
-                <div class="counter-row">
-                  <dt class="counter-label">hours together</dt>
-                  <dd class="counter-value" id="countHours">0</dd>
-                </div>
-                <div class="counter-row">
-                  <dt class="counter-label">minutes together</dt>
-                  <dd class="counter-value" id="countMinutes">0</dd>
-                </div>
-                <div class="counter-row counter-row-seconds">
-                  <dt class="counter-label">seconds together</dt>
-                  <dd class="counter-value seconds-value" id="countSeconds">0</dd>
-                </div>
-              </dl>
+              <span class="ornate-frame__crown" aria-hidden="true"></span>
+              <span class="ornate-frame__corner ornate-frame__corner--tl" aria-hidden="true"></span>
+              <span class="ornate-frame__corner ornate-frame__corner--tr" aria-hidden="true"></span>
+              <span class="ornate-frame__corner ornate-frame__corner--bl" aria-hidden="true"></span>
+              <span class="ornate-frame__corner ornate-frame__corner--br" aria-hidden="true"></span>
             </div>
 
-            <p class="counter-closing" id="counterClosing">And after all this time, our story is still being written...</p>
+            <div class="portrait-feature__caption">
+              <p class="portrait-role" id="groom-label">The Groom</p>
+              <h3 class="portrait-name" id="groom-full-name">Arjun Varma</h3>
+              <p class="portrait-parents" id="groom-parents">
+                Son of Mr. Srinivas Varma &amp; Mrs. Lakshmi Varma
+              </p>
+              <p class="portrait-intro" id="groom-intro">
+                Grounded in tradition with a quiet warmth and laughter that lights up every room.
+              </p>
+            </div>
+          </article>
 
-            <button type="button" class="heirloom-btn" id="oneLastSurpriseBtn">
-              <span id="oneLastSurpriseLabel">One Last Surprise</span>
-            </button>
+          <!-- Sacred Union Crest connecting the two portraits -->
+          <div class="couple-union-emblem" id="couple-union-emblem" aria-hidden="true">
+            <div class="couple-union-emblem__line couple-union-emblem__line--top"></div>
+            <div class="couple-union-emblem__crest">
+              <span class="couple-union-emblem__amp">&amp;</span>
+              <svg viewBox="0 0 120 120" class="couple-union-emblem__ring">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 5" />
+                <circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="couple-union-emblem__line couple-union-emblem__line--bottom"></div>
+          </div>
+
+          <!-- Bride Portrait (Enters from right) -->
+          <article class="portrait-feature portrait-feature--bride" id="bride-feature">
+            <div class="ornate-frame">
+              <div class="ornate-frame__inner">
+                <img
+                  id="bride-portrait-img"
+                  src="assets/images/bride-portrait.jpg"
+                  alt="Portrait of bride Sravani Rao"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="ornate-frame__crown" aria-hidden="true"></span>
+              <span class="ornate-frame__corner ornate-frame__corner--tl" aria-hidden="true"></span>
+              <span class="ornate-frame__corner ornate-frame__corner--tr" aria-hidden="true"></span>
+              <span class="ornate-frame__corner ornate-frame__corner--bl" aria-hidden="true"></span>
+              <span class="ornate-frame__corner ornate-frame__corner--br" aria-hidden="true"></span>
+            </div>
+
+            <div class="portrait-feature__caption">
+              <p class="portrait-role" id="bride-label">The Bride</p>
+              <h3 class="portrait-name" id="bride-full-name">Sravani Rao</h3>
+              <p class="portrait-parents" id="bride-parents">
+                Daughter of Mr. Ramesh Rao &amp; Mrs. Padma Rao
+              </p>
+              <p class="portrait-intro" id="bride-intro">
+                Graceful, kind-hearted, and radiant — bringing joy and melody to every gathering.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="couple-transition-quote reveal-up" id="couple-transition-line">
+          Two journeys converging into one eternal bond
+        </p>
+
+        <!-- Delicate heirloom sacred-union artwork accent -->
+        <div class="sacred-knot-accent reveal-up" aria-hidden="true">
+          <img id="sacred-union-accent-img" src="assets/images/sacred-union.png" alt="" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECTION 5: MEET OUR FAMILIES (WARM EDITORIAL NON-CARD LAYOUT)
+         ---------------------------------------------------------------------- -->
+    <section id="families" class="section families-section">
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="section-eyebrow" id="families-eyebrow">With Love &amp; Gratitude</p>
+          <h2 class="section-title" id="families-title">Meet Our Families</h2>
+          <p class="section-subtitle" id="families-subtitle">
+            A wedding is not only the union of two souls, but the coming together of two loving families.
+          </p>
+          <div class="section-ornament" aria-hidden="true"></div>
+        </header>
+
+        <!-- Groom's Family Band -->
+        <div class="family-story reveal-up" id="groom-family-block">
+          <div class="family-story__media">
+            <div class="arch-photo-frame arch-photo-frame--emerald">
+              <img
+                id="groom-family-img"
+                src="assets/images/groom-family-folio.svg"
+                alt="The Varma family"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="family-story__text">
+            <p class="family-side-label" id="groom-family-side">The Groom's Family</p>
+            <h3 class="family-name" id="groom-family-name">The Varma Family</h3>
+            <p class="family-parents" id="groom-family-parents">
+              Mr. Srinivas Varma &amp; Mrs. Lakshmi Varma
+            </p>
+            <div class="family-divider" aria-hidden="true"></div>
+            <p class="family-message" id="groom-family-message">
+              With overflowing hearts and gratitude, we warmly welcome Sravani into our home and invite you to shower our children with your blessings as they begin this sacred chapter together.
+            </p>
+            <p class="family-origin" id="groom-family-origin">Vijayawada · Andhra Pradesh</p>
           </div>
         </div>
-      </section>
 
-      <!-- ================================================================
-           SCENE 6: A LETTER FROM THE HEART (Envelope + Wax Seal + Letter)
-           ================================================================ -->
-      <section class="scene scene-letter" id="sceneLetter" data-scene="letter" aria-label="A letter from the heart" aria-hidden="true">
-        <canvas id="letterParticles" class="letter-particles" aria-hidden="true"></canvas>
-        <div class="scene-scroll letter-scroll" id="letterScroll">
-          <div class="scene-inner letter-inner" id="letterInner">
+        <!-- Ornamental horizontal joining motif -->
+        <div class="families-bridge reveal-up" aria-hidden="true">
+          <span class="families-bridge__line"></span>
+          <span class="families-bridge__motif">United in Love &amp; Tradition</span>
+          <span class="families-bridge__line"></span>
+        </div>
 
-            <!-- Sealed Envelope State -->
-            <div class="envelope-stage" id="envelopeStage">
-              <p class="envelope-prompt" id="envelopePrompt">A little something from the heart...</p>
+        <!-- Bride's Family Band (alternating editorial rhythm) -->
+        <div class="family-story family-story--reverse reveal-up" id="bride-family-block">
+          <div class="family-story__media">
+            <div class="arch-photo-frame arch-photo-frame--maroon">
+              <img
+                id="bride-family-img"
+                src="assets/images/bride-family-folio.svg"
+                alt="The Rao family"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="family-story__text">
+            <p class="family-side-label" id="bride-family-side">The Bride's Family</p>
+            <h3 class="family-name" id="bride-family-name">The Rao Family</h3>
+            <p class="family-parents" id="bride-family-parents">
+              Mr. Ramesh Rao &amp; Mrs. Padma Rao
+            </p>
+            <div class="family-divider" aria-hidden="true"></div>
+            <p class="family-message" id="bride-family-message">
+              Nothing brings greater joy than seeing our cherished daughter step into a lifetime of love with Arjun. Your gracious presence and blessings will make this celebration truly unforgettable.
+            </p>
+            <p class="family-origin" id="bride-family-origin">Vijayawada · Andhra Pradesh</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-              <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Tap to open the letter">
-                <div class="envelope-back"></div>
-                <div class="envelope-letter-peek">
-                  <span class="peek-line short"></span>
-                  <span class="peek-line"></span>
-                  <span class="peek-line"></span>
-                </div>
-                <div class="envelope-pocket-left"></div>
-                <div class="envelope-pocket-right"></div>
-                <div class="envelope-pocket-bottom"></div>
-                <div class="envelope-flap" id="envelopeFlap"></div>
+    <!-- ----------------------------------------------------------------------
+         SECTION 6: OUR BEAUTIFUL MOMENTS (6-PHOTO EDITORIAL GALLERY + LIGHTBOX)
+         ---------------------------------------------------------------------- -->
+    <section id="gallery" class="section gallery-section">
+      <div class="mandala-bg mandala-bg--corner" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-header section-header--light reveal-up">
+          <p class="section-eyebrow" id="gallery-eyebrow">Captured Forever</p>
+          <h2 class="section-title" id="gallery-title">Our Beautiful Moments</h2>
+          <p class="section-subtitle" id="gallery-subtitle">
+            Quiet smiles, sacred vows, and sunlit afternoons on our road to forever.
+          </p>
+          <div class="section-ornament" aria-hidden="true"></div>
+        </header>
 
-                <!-- Deep red wax seal -->
-                <div class="wax-seal" id="waxSeal" aria-hidden="true">
-                  <span class="wax-seal-inner" id="waxSealInitials">M &amp; A</span>
-                </div>
-              </div>
+        <div class="editorial-gallery" id="editorial-gallery" role="list">
+          <!-- Populated dynamically from config.js -->
+        </div>
+      </div>
+    </section>
 
-              <button type="button" class="opening-cta envelope-cta" id="envelopeTapBtn">
-                <span class="ornament-dash" aria-hidden="true"></span>
-                <span id="envelopeAction">Tap to open</span>
-                <span class="ornament-dash" aria-hidden="true"></span>
+    <!-- ----------------------------------------------------------------------
+         SECTION 7: WEDDING CELEBRATIONS (THEMED VERTICAL TIMELINE)
+         ---------------------------------------------------------------------- -->
+    <section id="events" class="section events-section">
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="section-eyebrow" id="events-eyebrow">The Festivities</p>
+          <h2 class="section-title" id="events-title">Wedding Celebrations</h2>
+          <p class="section-subtitle" id="events-subtitle">
+            Three unforgettable days of tradition, music, color, and sacred blessings.
+          </p>
+          <div class="section-ornament" aria-hidden="true"></div>
+        </header>
+
+        <div class="timeline" id="events-timeline">
+          <div class="timeline__spine" aria-hidden="true">
+            <div class="timeline__spine-fill" id="timeline-spine-fill"></div>
+          </div>
+          <!-- Event items rendered dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECTION 8: WEDDING COUNTDOWN (IST)
+         ---------------------------------------------------------------------- -->
+    <section id="countdown" class="section countdown-section">
+      <div class="mandala-bg mandala-bg--countdown" aria-hidden="true"></div>
+      <div class="container container--narrow">
+        <header class="section-header section-header--light reveal-up">
+          <p class="section-eyebrow" id="countdown-eyebrow">The Auspicious Moment</p>
+          <h2 class="section-title" id="countdown-heading">Counting down to forever</h2>
+          <p class="section-subtitle" id="countdown-subtext">
+            14 February 2027 · 10:30 AM IST · Vijayawada
+          </p>
+          <div class="section-ornament" aria-hidden="true"></div>
+        </header>
+
+        <div class="countdown-grid reveal-up" id="countdown-grid" aria-live="polite">
+          <div class="countdown-unit">
+            <div class="countdown-unit__frame">
+              <span class="countdown-unit__value" id="cd-days">000</span>
+            </div>
+            <span class="countdown-unit__label">Days</span>
+          </div>
+          <div class="countdown-unit">
+            <div class="countdown-unit__frame">
+              <span class="countdown-unit__value" id="cd-hours">00</span>
+            </div>
+            <span class="countdown-unit__label">Hours</span>
+          </div>
+          <div class="countdown-unit">
+            <div class="countdown-unit__frame">
+              <span class="countdown-unit__value" id="cd-minutes">00</span>
+            </div>
+            <span class="countdown-unit__label">Minutes</span>
+          </div>
+          <div class="countdown-unit">
+            <div class="countdown-unit__frame">
+              <span class="countdown-unit__value" id="cd-seconds">00</span>
+            </div>
+            <span class="countdown-unit__label">Seconds</span>
+          </div>
+        </div>
+
+        <div class="countdown-complete" id="countdown-complete" hidden>
+          <h3 id="countdown-complete-title">The sacred celebration has begun</h3>
+          <p id="countdown-complete-message">
+            Thank you for being a cherished part of Arjun &amp; Sravani’s forever journey.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECTION 9: WEDDING VENUE
+         ---------------------------------------------------------------------- -->
+    <section id="venue" class="section venue-section">
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="section-eyebrow" id="venue-eyebrow">Where We Gather</p>
+          <h2 class="section-title" id="venue-name">Grand Royal Convention Hall</h2>
+          <p class="section-subtitle venue-city" id="venue-city">Vijayawada, Andhra Pradesh</p>
+          <div class="section-ornament" aria-hidden="true"></div>
+        </header>
+
+        <div class="venue-layout reveal-up">
+          <div class="venue-photo-wrap">
+            <img
+              id="venue-photo-img"
+              src="assets/images/venue-hall.svg"
+              alt="Grand Royal Convention Hall in Vijayawada"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="venue-photo-wrap__border" aria-hidden="true"></span>
+          </div>
+
+          <div class="venue-details">
+            <p class="venue-details__label">Celebration Address</p>
+            <p class="venue-details__address" id="venue-address">
+              MG Road Heritage Enclave, Vijayawada, Andhra Pradesh 520010 (Demo Address)
+            </p>
+            <p class="venue-details__landmark" id="venue-landmark">
+              Opposite Krishna Riverfront Gardens · Valet parking available
+            </p>
+
+            <div class="venue-actions">
+              <a
+                id="btn-directions"
+                class="royal-btn royal-btn--primary"
+                href="https://www.google.com/maps/search/?api=1&query=Vijayawada+Andhra+Pradesh+India"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Get Directions</span>
+              </a>
+
+              <button type="button" id="btn-calendar" class="royal-btn royal-btn--outline">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Add to Calendar</span>
+              </button>
+
+              <button type="button" id="btn-share" class="royal-btn royal-btn--outline">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span>Share Invitation</span>
               </button>
             </div>
 
-            <!-- Revealed Personalized Letter -->
-            <article class="letter-sheet" id="letterSheet" aria-hidden="true">
-              <div class="letter-sheet-border">
-                <div class="letter-ornament-top" aria-hidden="true">
-                  <span class="crest-line"></span>
-                  <svg viewBox="0 0 36 18" width="32" height="16" class="crest-lotus" fill="none">
-                    <path d="M18 2C15.5 7 13.5 10 18 15C22.5 10 20.5 7 18 2Z" stroke="currentColor" stroke-width="1.2"/>
-                    <path d="M18 15C13 13 9.5 10 8 5.5C12.5 7 15.5 9.8 18 15Z" stroke="currentColor" stroke-width="1.1"/>
-                    <path d="M18 15C23 13 26.5 10 28 5.5C23.5 7 20.5 9.8 18 15Z" stroke="currentColor" stroke-width="1.1"/>
+            <p class="venue-demo-note" id="venue-demo-note">
+              Demo destination: points to Vijayawada, Andhra Pradesh until the final venue pin is configured.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECTION 10: TRADITIONAL PRINTABLE WEDDING CARD & MAROON ENVELOPE
+         ---------------------------------------------------------------------- -->
+    <section id="wedding-card" class="section card-section">
+      <div class="mandala-bg mandala-bg--center" aria-hidden="true"></div>
+      <div class="container container--narrow">
+        <header class="section-header reveal-up">
+          <p class="section-eyebrow" id="card-eyebrow">A Keepsake Invitation</p>
+          <h2 class="section-title" id="card-title">Traditional Wedding Card</h2>
+          <p class="section-subtitle" id="card-envelope-prompt">
+            Scroll gently or tap the golden seal to unveil the invitation card
+          </p>
+          <div class="section-ornament" aria-hidden="true"></div>
+        </header>
+
+        <div class="envelope-stage" id="envelope-stage">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Open traditional wedding card envelope">
+            <!-- Envelope Back -->
+            <div class="envelope__back" aria-hidden="true"></div>
+
+            <!-- Printable Royal Wedding Card rising out of envelope -->
+            <article class="invite-card" id="invite-card">
+              <div class="invite-card__inner-border">
+                <div class="invite-card__corner invite-card__corner--tl" aria-hidden="true"></div>
+                <div class="invite-card__corner invite-card__corner--tr" aria-hidden="true"></div>
+                <div class="invite-card__corner invite-card__corner--bl" aria-hidden="true"></div>
+                <div class="invite-card__corner invite-card__corner--br" aria-hidden="true"></div>
+
+                <p class="invite-card__telugu" lang="te" id="ic-telugu">శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు</p>
+
+                <div class="invite-card__crest" aria-hidden="true">
+                  <svg viewBox="0 0 120 20">
+                    <path d="M2 10 H44 M76 10 H118" stroke="currentColor" stroke-width="0.9" />
+                    <path d="M60 2 L68 10 L60 18 L52 10 Z" fill="none" stroke="currentColor" stroke-width="1.1" />
+                    <circle cx="60" cy="10" r="2.2" fill="currentColor" />
                   </svg>
-                  <span class="crest-line"></span>
                 </div>
 
-                <img id="letterArtOverlay" class="letter-art-accent" alt="" aria-hidden="true" hidden>
+                <p class="invite-card__intro" id="ic-intro">
+                  Cordially invite your gracious presence and blessings on the auspicious occasion of the marriage of
+                </p>
 
-                <p class="letter-greeting" id="letterGreeting"></p>
-                <div class="letter-body" id="letterBody"></div>
-
-                <div class="letter-signature">
-                  <p class="letter-signoff" id="letterSignoff"></p>
-                  <p class="letter-couple" id="letterCouple"></p>
-                  <p class="letter-anniversary" id="letterAnniversary"></p>
+                <div class="invite-card__couple">
+                  <div class="invite-card__person">
+                    <h3 class="invite-card__person-name" id="ic-groom-name">Arjun Varma</h3>
+                    <p class="invite-card__person-parents" id="ic-groom-parents">
+                      Son of Mr. Srinivas Varma &amp; Mrs. Lakshmi Varma
+                    </p>
+                  </div>
+                  <span class="invite-card__amp">&amp;</span>
+                  <div class="invite-card__person">
+                    <h3 class="invite-card__person-name" id="ic-bride-name">Sravani Rao</h3>
+                    <p class="invite-card__person-parents" id="ic-bride-parents">
+                      Daughter of Mr. Ramesh Rao &amp; Mrs. Padma Rao
+                    </p>
+                  </div>
                 </div>
 
-                <div class="gold-divider" aria-hidden="true">
-                  <span></span><i></i><span></span>
+                <div class="invite-card__muhurtham">
+                  <span class="invite-card__label">Shubha Muhurtham</span>
+                  <p class="invite-card__date" id="ic-date">Sunday, 14 February 2027</p>
+                  <p class="invite-card__time" id="ic-time">10:30 AM IST</p>
                 </div>
 
-                <div class="letter-actions">
-                  <button type="button" class="heirloom-btn" id="replayStoryBtn">
-                    Replay Our Story
-                  </button>
-                  <a class="heirloom-btn whatsapp-btn" id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.98L0 24l6.2-1.62a11.95 11.95 0 0 0 5.86 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.43zm-8.46 18.38h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.96.98-3.59-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.85 9.85 0 0 1 2.89 7.01c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
-                    </svg>
-                    <span>Share on WhatsApp</span>
-                  </a>
+                <ul class="invite-card__schedule" id="ic-schedule">
+                  <!-- Short ceremony timings filled by script.js -->
+                </ul>
+
+                <div class="invite-card__venue">
+                  <p class="invite-card__venue-name" id="ic-venue-name">Grand Royal Convention Hall</p>
+                  <p class="invite-card__venue-city" id="ic-venue-city">Vijayawada, Andhra Pradesh</p>
                 </div>
               </div>
             </article>
 
+            <!-- Envelope Front Pockets -->
+            <div class="envelope__pocket-left" aria-hidden="true"></div>
+            <div class="envelope__pocket-right" aria-hidden="true"></div>
+            <div class="envelope__pocket-bottom" aria-hidden="true"></div>
+
+            <!-- Envelope Top Flap -->
+            <div class="envelope__flap" id="envelope-flap" aria-hidden="true"></div>
+
+            <!-- Gold Wax Seal -->
+            <div class="envelope__seal" id="envelope-seal" aria-hidden="true">
+              <span id="envelope-monogram">A &amp; S</span>
+            </div>
           </div>
         </div>
-      </section>
 
-    </div>
+        <div class="card-actions reveal-up">
+          <button type="button" id="btn-download-card" class="royal-btn royal-btn--primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="btn-download-label">Download Wedding Card</span>
+          </button>
+
+          <button type="button" id="btn-whatsapp-card" class="royal-btn royal-btn--emerald">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span id="btn-whatsapp-label">Share on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECTION 11: GRAND FINALE
+         ---------------------------------------------------------------------- -->
+    <section id="finale" class="finale-section">
+      <div class="finale-section__media">
+        <img
+          id="finale-img"
+          src="assets/images/hero-couple.jpg"
+          alt="Arjun and Sravani beneath the decorated golden wedding mandap"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="finale-section__overlay" aria-hidden="true"></div>
+      </div>
+
+      <canvas id="finale-petals-canvas" aria-hidden="true"></canvas>
+
+      <div class="finale-section__content reveal-up">
+        <div class="finale-lamps" aria-hidden="true">
+          <span class="mini-diya"></span>
+          <span class="mini-diya mini-diya--center"></span>
+          <span class="mini-diya"></span>
+        </div>
+
+        <p class="finale-message" id="finale-message">
+          Your presence will make our celebration complete.
+        </p>
+
+        <h2 class="finale-signoff" id="finale-signoff">
+          With love, Arjun &amp; Sravani
+        </h2>
+
+        <p class="finale-date" id="finale-date">14 February 2027 · Vijayawada</p>
+
+        <button type="button" id="btn-replay" class="royal-btn royal-btn--ghost-gold">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span id="btn-replay-label">Replay Invitation</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p id="footer-monogram">A &amp; S · 14 · 02 · 2027</p>
+    </footer>
   </main>
 
-  <script src="config.js"></script>
-  <script src="fireworks.js"></script>
-  <script src="script.js"></script>
+  <!-- ========================================================================
+       FULL-SCREEN GALLERY LIGHTBOX (With Keyboard & Touch Swipe Navigation)
+       ======================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery viewer" hidden>
+    <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
+
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close photo viewer">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous photograph">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="lightbox__stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox__meta">
+        <span class="lightbox__category" id="lightbox-category"></span>
+        <p class="lightbox__caption" id="lightbox-caption"></p>
+        <span class="lightbox__counter" id="lightbox-counter">1 / 6</span>
+      </div>
+    </div>
+
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next photograph">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared SVG Gradients for Brass Lamps & Golden Accents -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8A6914" />
+        <stop offset="35%" stop-color="#D4AF37" />
+        <stop offset="65%" stop-color="#F3DD91" />
+        <stop offset="100%" stop-color="#8A6914" />
+      </linearGradient>
+      <linearGradient id="goldGradLight" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#B08924" />
+        <stop offset="50%" stop-color="#FAE7A8" />
+        <stop offset="100%" stop-color="#B08924" />
+      </linearGradient>
+      <linearGradient id="flameGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+        <stop offset="0%" stop-color="#FF7A00" />
+        <stop offset="48%" stop-color="#FFC738" />
+        <stop offset="100%" stop-color="#FFFCE0" />
+      </linearGradient>
+      <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFD45E" stop-opacity="0.72" />
+        <stop offset="55%" stop-color="#FF9F2A" stop-opacity="0.24" />
+        <stop offset="100%" stop-color="#FF9F2A" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+  </svg>
 </body>
 </html>

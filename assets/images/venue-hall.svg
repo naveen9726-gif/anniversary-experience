@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Grand Royal Convention Hall Vijayawada">
+  <defs>
+    <linearGradient id="duskSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E0A18"/>
+      <stop offset="48%" stop-color="#5C1A28"/>
+      <stop offset="82%" stop-color="#B96A32"/>
+      <stop offset="100%" stop-color="#E7B35A"/>
+    </linearGradient>
+    <linearGradient id="palaceStone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6E5BF"/>
+      <stop offset="100%" stop-color="#C9A257"/>
+    </linearGradient>
+    <radialGradient id="archGlow" cx="50%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#FFE99E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D18A2A" stop-opacity="0.2"/>
+    </radialGradient>
+    <linearGradient id="waterRef" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E1722"/>
+      <stop offset="100%" stop-color="#190810"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#duskSky)"/>
+
+  <!-- Evening Stars & Soft Moon -->
+  <circle cx="965" cy="118" r="34" fill="#FFF2C6" opacity="0.9"/>
+  <circle cx="977" cy="110" r="30" fill="#2A0D1C"/>
+  <g fill="#FFF4C9" opacity="0.72">
+    <circle cx="190" cy="86" r="2"/>
+    <circle cx="310" cy="142" r="1.5"/>
+    <circle cx="480" cy="68" r="2.2"/>
+    <circle cx="720" cy="95" r="1.8"/>
+    <circle cx="1070" cy="175" r="1.6"/>
+  </g>
+
+  <!-- Main Grand Palace Silhouette -->
+  <rect x="120" y="340" width="960" height="230" fill="#46131D"/>
+  <rect x="120" y="330" width="960" height="16" fill="url(#palaceStone)"/>
+
+  <!-- Central Grand Dome & Gopuram-inspired Crest -->
+  <path d="M470 330 Q470 205 600 185 Q730 205 730 330 Z" fill="#6D1E2B" stroke="#EBC968" stroke-width="4"/>
+  <path d="M585 186 L600 128 L615 186 Z" fill="#F0D887"/>
+  <circle cx="600" cy="122" r="7" fill="#FFF3C1"/>
+
+  <!-- Side Domes -->
+  <path d="M210 330 Q210 250 285 236 Q360 250 360 330 Z" fill="#5D1623" stroke="#D4AF37" stroke-width="3"/>
+  <circle cx="285" cy="212" r="6" fill="#F0D887"/>
+  <path d="M840 330 Q840 250 915 236 Q990 250 990 330 Z" fill="#5D1623" stroke="#D4AF37" stroke-width="3"/>
+  <circle cx="915" cy="212" r="6" fill="#F0D887"/>
+
+  <!-- Illuminated Palace Arches -->
+  <g fill="url(#archGlow)" stroke="#F0D887" stroke-width="3">
+    <path d="M535 570 V420 Q600 355 665 420 V570 Z"/>
+    <path d="M365 570 V455 Q415 405 465 455 V570 Z"/>
+    <path d="M735 570 V455 Q785 405 835 455 V570 Z"/>
+    <path d="M215 570 V468 Q260 424 305 468 V570 Z"/>
+    <path d="M895 570 V468 Q940 424 985 468 V570 Z"/>
+  </g>
+
+  <!-- Marigold Toran Across Entrance -->
+  <path d="M120 355 Q360 405 600 355 Q840 405 1080 355" fill="none" stroke="#F6A623" stroke-width="8" stroke-dasharray="2 16" stroke-linecap="round"/>
+
+  <!-- Lush Courtyard Palm Silhouettes -->
+  <g fill="#12372A">
+    <ellipse cx="95" cy="540" rx="85" ry="60"/>
+    <ellipse cx="1105" cy="540" rx="85" ry="60"/>
+  </g>
+
+  <!-- Foreground Reflecting Pool -->
+  <rect x="0" y="570" width="1200" height="180" fill="url(#waterRef)"/>
+  <g opacity="0.34" fill="#FFD977">
+    <rect x="545" y="588" width="110" height="10" rx="5"/>
+    <rect x="560" y="610" width="80" height="8" rx="4"/>
+    <rect x="378" y="588" width="74" height="8" rx="4"/>
+    <rect x="748" y="588" width="74" height="8" rx="4"/>
+    <rect x="228" y="588" width="64" height="7" rx="3"/>
+    <rect x="908" y="588" width="64" height="7" rx="3"/>
+  </g>
+</svg>

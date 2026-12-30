@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Carved royal South Indian wooden door panel">
+  <defs>
+    <linearGradient id="woodBase" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#220409"/>
+      <stop offset="20%" stop-color="#3C0811"/>
+      <stop offset="68%" stop-color="#580E1B"/>
+      <stop offset="94%" stop-color="#3A0710"/>
+      <stop offset="100%" stop-color="#1E0308"/>
+    </linearGradient>
+    <linearGradient id="woodPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A0B16"/>
+      <stop offset="50%" stop-color="#62101E"/>
+      <stop offset="100%" stop-color="#2E060C"/>
+    </linearGradient>
+    <linearGradient id="brassGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A6414"/>
+      <stop offset="32%" stop-color="#E7C65E"/>
+      <stop offset="58%" stop-color="#FFF0B6"/>
+      <stop offset="82%" stop-color="#BD9224"/>
+      <stop offset="100%" stop-color="#6E4E0D"/>
+    </linearGradient>
+    <radialGradient id="studGlow" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFF4C6"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#6F4F10"/>
+    </radialGradient>
+    <radialGradient id="doorWarmth" cx="95%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#650D1B" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#120205" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rich Carved Teak / Rosewood Base -->
+  <rect width="540" height="960" fill="url(#woodBase)"/>
+
+  <!-- Subtle Vertical Wood Grain Texture -->
+  <g stroke="#000" stroke-opacity="0.16" stroke-width="2">
+    <line x1="65" y1="0" x2="65" y2="960"/>
+    <line x1="125" y1="0" x2="125" y2="960"/>
+    <line x1="210" y1="0" x2="210" y2="960"/>
+    <line x1="315" y1="0" x2="315" y2="960"/>
+    <line x1="418" y1="0" x2="418" y2="960"/>
+    <line x1="485" y1="0" x2="485" y2="960"/>
+  </g>
+
+  <!-- Carved Temple Pillar Left Outer Trim -->
+  <rect x="0" y="0" width="54" height="960" fill="#2A050B"/>
+  <rect x="52" y="0" width="8" height="960" fill="url(#brassGold)"/>
+  <g fill="url(#brassGold)" opacity="0.62">
+    <circle cx="26" cy="90" r="8"/>
+    <circle cx="26" cy="210" r="8"/>
+    <circle cx="26" cy="330" r="8"/>
+    <circle cx="26" cy="480" r="10"/>
+    <circle cx="26" cy="630" r="8"/>
+    <circle cx="26" cy="750" r="8"/>
+    <circle cx="26" cy="870" r="8"/>
+  </g>
+
+  <!-- Right Meeting Seam Gold Molding -->
+  <rect x="524" y="0" width="16" height="960" fill="url(#brassGold)"/>
+  <rect x="506" y="0" width="6" height="960" fill="url(#brassGold)" opacity="0.72"/>
+
+  <!-- Top & Bottom Carved Horizontal Beams -->
+  <rect x="54" y="28" width="470" height="12" fill="url(#brassGold)"/>
+  <rect x="54" y="920" width="470" height="12" fill="url(#brassGold)"/>
+
+  <!-- Upper Recessed Royal Arch Panel -->
+  <g>
+    <rect x="92" y="72" width="384" height="252" rx="14" fill="url(#woodPanel)" stroke="url(#brassGold)" stroke-width="5"/>
+    <rect x="108" y="88" width="352" height="220" rx="10" fill="none" stroke="#EBC968" stroke-width="1.5" opacity="0.8"/>
+    <!-- Carved Lotus & Temple Arch -->
+    <path d="M138 292 V188 Q284 96 430 188 V292" fill="none" stroke="url(#brassGold)" stroke-width="3"/>
+    <g transform="translate(284 205)" fill="none" stroke="url(#brassGold)" stroke-width="2">
+      <circle r="54" stroke-dasharray="3 5"/>
+      <circle r="40"/>
+      <circle r="14" fill="url(#studGlow)" stroke="none"/>
+      <path d="M0 -40 C12 -22 12 -8 0 0 C-12 -8 -12 -22 0 -40 Z"/>
+      <path d="M0 40 C12 22 12 8 0 0 C-12 8 -12 22 0 40 Z"/>
+      <path d="M-40 0 C-22 -12 -8 -12 0 0 C-8 12 -22 12 -40 0 Z"/>
+      <path d="M40 0 C22 -12 8 -12 0 0 C8 12 22 12 40 0 Z"/>
+    </g>
+    <!-- Antique Brass Studs -->
+    <g fill="url(#studGlow)">
+      <circle cx="122" cy="102" r="6"/><circle cx="284" cy="102" r="6"/><circle cx="446" cy="102" r="6"/>
+      <circle cx="122" cy="294" r="6"/><circle cx="446" cy="294" r="6"/>
+    </g>
+  </g>
+
+  <!-- Central Grand Medallion Panel (aligns into full lotus mandala across center seam!) -->
+  <g>
+    <rect x="92" y="354" width="384" height="252" rx="14" fill="url(#woodPanel)" stroke="url(#brassGold)" stroke-width="5"/>
+    <rect x="108" y="370" width="352" height="220" rx="10" fill="none" stroke="#EBC968" stroke-width="1.5" opacity="0.82"/>
+    <!-- Decorative Filigree Diamond Grid -->
+    <path d="M126 480 L284 388 L442 480 L284 572 Z" fill="none" stroke="url(#brassGold)" stroke-width="2.5"/>
+    <g transform="translate(284 480)" fill="none" stroke="url(#brassGold)" stroke-width="2">
+      <circle r="60" opacity="0.82"/>
+      <circle r="44" stroke-dasharray="2 5"/>
+      <circle r="22" fill="#4B0B16" stroke-width="3"/>
+      <circle r="9" fill="url(#studGlow)" stroke="none"/>
+    </g>
+    <!-- Brass Stud Row -->
+    <g fill="url(#studGlow)">
+      <circle cx="126" cy="388" r="6"/><circle cx="205" cy="388" r="5"/><circle cx="284" cy="388" r="6"/><circle cx="363" cy="388" r="5"/><circle cx="442" cy="388" r="6"/>
+      <circle cx="126" cy="572" r="6"/><circle cx="205" cy="572" r="5"/><circle cx="284" cy="572" r="6"/><circle cx="363" cy="572" r="5"/><circle cx="442" cy="572" r="6"/>
+    </g>
+  </g>
+
+  <!-- Lower Carved Royal Panel -->
+  <g>
+    <rect x="92" y="636" width="384" height="252" rx="14" fill="url(#woodPanel)" stroke="url(#brassGold)" stroke-width="5"/>
+    <rect x="108" y="652" width="352" height="220" rx="10" fill="none" stroke="#EBC968" stroke-width="1.5" opacity="0.8"/>
+    <path d="M138 856 V750 Q284 662 430 750 V856" fill="none" stroke="url(#brassGold)" stroke-width="3"/>
+    <g transform="translate(284 766)" fill="none" stroke="url(#brassGold)" stroke-width="2">
+      <circle r="48" stroke-dasharray="3 5"/>
+      <circle r="34"/>
+      <circle r="11" fill="url(#studGlow)" stroke="none"/>
+      <path d="M0 -34 C10 -18 10 -6 0 0 C-10 -6 -10 -18 0 -34 Z"/>
+      <path d="M0 34 C10 18 10 6 0 0 C-10 6 -10 18 0 34 Z"/>
+      <path d="M-34 0 C-18 -10 -6 -10 0 0 C-6 10 -18 10 -34 0 Z"/>
+      <path d="M34 0 C18 -10 6 -10 0 0 C6 10 18 10 34 0 Z"/>
+    </g>
+    <g fill="url(#studGlow)">
+      <circle cx="122" cy="666" r="6"/><circle cx="284" cy="666" r="6"/><circle cx="446" cy="666" r="6"/>
+      <circle cx="122" cy="858" r="6"/><circle cx="446" cy="858" r="6"/>
+    </g>
+  </g>
+
+  <!-- Half of Center Brass Lotus Medallion on Meeting Seam -->
+  <path d="M540 160 A110 110 0 0 0 540 380" fill="none" stroke="url(#brassGold)" stroke-width="5" opacity="0.55"/>
+  <path d="M540 580 A110 110 0 0 0 540 800" fill="none" stroke="url(#brassGold)" stroke-width="5" opacity="0.55"/>
+
+  <!-- Gleaming Antique Brass Door Handle & Ring Knocker -->
+  <g transform="translate(476 480)">
+    <circle r="34" fill="#32050B" stroke="url(#brassGold)" stroke-width="4"/>
+    <circle r="24" fill="url(#brassGold)"/>
+    <circle r="10" fill="#5A0B18"/>
+    <circle cx="0" cy="36" r="24" fill="none" stroke="url(#brassGold)" stroke-width="8"/>
+  </g>
+
+  <!-- Warm Golden Temple Rim Light -->
+  <rect width="540" height="960" fill="url(#doorWarmth)"/>
+</svg>

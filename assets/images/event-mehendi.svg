@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Mehendi Ceremony emerald green and henna decor">
+  <defs>
+    <linearGradient id="mBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C2A1F"/>
+      <stop offset="55%" stop-color="#174837"/>
+      <stop offset="100%" stop-color="#0A231A"/>
+    </linearGradient>
+    <radialGradient id="mLantern" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE69A" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#174837" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#mBg)"/>
+  <!-- Centered Ornate Henna Mandala -->
+  <g transform="translate(400 265)" fill="none" stroke="#EBD27C">
+    <circle r="175" stroke-width="1.2" stroke-dasharray="4 7" opacity="0.5"/>
+    <circle r="142" stroke-width="2" opacity="0.75"/>
+    <circle r="105" stroke-width="1.4" opacity="0.6"/>
+    <circle r="68" stroke-width="2" opacity="0.85"/>
+    <circle r="24" fill="#D4AF37" opacity="0.45"/>
+    <path d="M0 -142 C24 -100 24 -44 0 0 C-24 -44 -24 -100 0 -142 Z" stroke-width="1.6"/>
+    <path d="M0 142 C24 100 24 44 0 0 C-24 44 -24 100 0 142 Z" stroke-width="1.6"/>
+    <path d="M-142 0 C-100 -24 -44 -24 0 0 C-44 24 -100 24 -142 0 Z" stroke-width="1.6"/>
+    <path d="M142 0 C100 -24 44 -24 0 0 C44 24 100 24 142 0 Z" stroke-width="1.6"/>
+    <path d="M-100 -100 C-58 -80 -28 -50 0 0 C-50 -28 -80 -58 -100 -100 Z" stroke-width="1.3"/>
+    <path d="M100 -100 C58 -80 28 -50 0 0 C50 -28 80 -58 100 -100 Z" stroke-width="1.3"/>
+    <path d="M-100 100 C-58 80 -28 50 0 0 C-50 28 -80 58 -100 100 Z" stroke-width="1.3"/>
+    <path d="M100 100 C58 80 28 50 0 0 C50 28 80 58 100 100 Z" stroke-width="1.3"/>
+  </g>
+  <!-- Hanging Brass Moroccan Lanterns -->
+  <g stroke="#EBD27C" stroke-width="2">
+    <line x1="160" y1="0" x2="160" y2="110"/>
+    <line x1="640" y1="0" x2="640" y2="110"/>
+  </g>
+  <circle cx="160" cy="148" r="85" fill="url(#mLantern)"/>
+  <circle cx="640" cy="148" r="85" fill="url(#mLantern)"/>
+  <path d="M138 148 L160 110 L182 148 L160 186 Z" fill="#F2D27B" stroke="#8F6B13" stroke-width="2"/>
+  <path d="M618 148 L640 110 L662 148 L640 186 Z" fill="#F2D27B" stroke="#8F6B13" stroke-width="2"/>
+  <!-- Jasmine Garland Arcs -->
+  <path d="M0 40 Q400 130 800 40" fill="none" stroke="#FFF8E7" stroke-width="9" stroke-dasharray="1 18" stroke-linecap="round" opacity="0.88"/>
+</svg>

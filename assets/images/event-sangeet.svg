@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sangeet Night purple and golden lighting">
+  <defs>
+    <linearGradient id="sBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A0926"/>
+      <stop offset="50%" stop-color="#43185E"/>
+      <stop offset="100%" stop-color="#1A0826"/>
+    </linearGradient>
+    <radialGradient id="sSpot" cx="50%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#F8DC88" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#9A48D1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1A0826" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sBg)"/>
+  <rect width="800" height="500" fill="url(#sSpot)"/>
+  <!-- Warm Stage Chandelier Rays -->
+  <polygon points="400,25 60,500 220,500" fill="#F8DC88" opacity="0.08"/>
+  <polygon points="400,25 580,500 740,500" fill="#F8DC88" opacity="0.08"/>
+  <!-- Shimmering Fairy Lights Curtain -->
+  <g stroke="#F0D887" stroke-width="1" opacity="0.35">
+    <line x1="120" y1="0" x2="120" y2="330"/>
+    <line x1="210" y1="0" x2="210" y2="270"/>
+    <line x1="300" y1="0" x2="300" y2="340"/>
+    <line x1="500" y1="0" x2="500" y2="340"/>
+    <line x1="590" y1="0" x2="590" y2="270"/>
+    <line x1="680" y1="0" x2="680" y2="330"/>
+  </g>
+  <g fill="#FFF0B8">
+    <circle cx="120" cy="85" r="4"/><circle cx="120" cy="180" r="5"/><circle cx="120" cy="290" r="4"/>
+    <circle cx="210" cy="120" r="5"/><circle cx="210" cy="220" r="4"/>
+    <circle cx="300" cy="95" r="4"/><circle cx="300" cy="240" r="5"/>
+    <circle cx="500" cy="95" r="4"/><circle cx="500" cy="240" r="5"/>
+    <circle cx="590" cy="120" r="5"/><circle cx="590" cy="220" r="4"/>
+    <circle cx="680" cy="85" r="4"/><circle cx="680" cy="180" r="5"/><circle cx="680" cy="290" r="4"/>
+  </g>
+  <!-- Grand Royal Arch Stage Frame -->
+  <path d="M180 500 V245 Q400 85 620 245 V500" fill="none" stroke="#F0D887" stroke-width="5"/>
+  <path d="M210 500 V260 Q400 120 590 260 V500" fill="none" stroke="#C99FE8" stroke-width="1.5" stroke-dasharray="6 7"/>
+  <!-- Golden Chandelier Silhouette -->
+  <g transform="translate(400 125)" fill="#F3D98B">
+    <rect x="-4" y="-125" width="8" height="90"/>
+    <path d="M-70 -10 Q0 24 70 -10 Q0 -26 -70 -10 Z" opacity="0.9"/>
+    <circle cx="-55" cy="-12" r="5"/><circle cx="-28" cy="-4" r="5"/><circle cx="0" cy="2" r="6"/><circle cx="28" cy="-4" r="5"/><circle cx="55" cy="-12" r="5"/>
+  </g>
+</svg>

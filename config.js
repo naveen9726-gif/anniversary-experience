@@ -1,209 +1,377 @@
 /**
- * Centralized Personalization Configuration
- * ----------------------------------------
- * Edit this file to customize the anniversary experience for any couple.
- * All sample names, dates, messages, and placeholder photo paths are
- * clearly marked for demonstration purposes.
+ * ============================================================================
+ *  CENTRALIZED WEDDING CONFIGURATION
+ *  Royal South Indian Digital Wedding Invitation — Commercial Demo Template
+ * ============================================================================
+ *  To customize this invitation for a new couple:
+ *    1. Update the values inside `window.WEDDING_CONFIG` below.
+ *    2. Replace images inside `assets/images/`, audio inside `assets/audio/`,
+ *       optional videos inside `assets/videos/`, and optional printable card
+ *       inside `assets/cards/`.
+ *    3. Update the static Open Graph tags in `index.html` for WhatsApp link
+ *       previews (WhatsApp crawlers do not execute JavaScript).
  *
- * Existing verified assets in /assets:
- *   - Gemini_Generated_Image_ff5674af14635a3d.png (1512x2688, 9:16 portrait)
- *   - Animating_wedding_illustration_h…_c3f9d934_1080p.mp4 (1080x1920, 4.011s)
+ *  No edits to `script.js` or `style.css` are required.
+ * ============================================================================
  */
 
-window.ASSET_MANIFEST = {
-  // Supplied & verified assets (do not rename without updating paths below)
-  openingIllustration: {
-    path: 'assets/Gemini_Generated_Image_ff5674af14635a3d.png',
-    status: 'present',
-    description: 'Initial 9:16 wedding illustration with hands reaching toward each other.'
+window.WEDDING_CONFIG = {
+  /* --------------------------------------------------------------------------
+   * 1. Theme Palette (applied to CSS custom properties at runtime)
+   * ------------------------------------------------------------------------ */
+  theme: {
+    maroon: '#650D1B',
+    maroonDeep: '#3E0610',
+    gold: '#D4AF37',
+    goldLight: '#F0D887',
+    goldDark: '#9D7B1D',
+    ivory: '#FFF8E7',
+    ivoryWarm: '#F6EBD1',
+    emerald: '#12372A',
+    emeraldLight: '#1E5240',
+    ink: '#2B1418',
+    inkMuted: '#634147'
   },
-  openingVideo: {
-    path: 'assets/Animating_wedding_illustration_h\u2026_c3f9d934_1080p.mp4',
-    status: 'present',
-    description: '1080p 9:16 animated video (4.011s) showing the hands gradually joining.'
-  },
 
-  // Recommended additional assets (graceful heirloom placeholders shown until supplied)
-  weddingPhoto: { path: 'assets/wedding-photo.webp', status: 'optional', description: "Couple's wedding photograph (portrait or 4:5 recommended)." },
-  weddingFrame: { path: 'assets/wedding-frame.webp', status: 'optional', description: 'Optional transparent antique gold ornamental frame overlay.' },
-  babyCradle: { path: 'assets/baby-cradle.webp', status: 'optional', description: 'Illustration of a flower-decorated traditional Indian baby cradle.' },
-  childPhoto: { path: 'assets/child-photo.webp', status: 'optional', description: 'Photograph of the child or family welcome moment.' },
-  homeDoor: { path: 'assets/home-door.webp', status: 'optional', description: 'Illustration of traditional wooden doors with mango leaves & marigolds.' },
-  homePhoto: { path: 'assets/home-photo.webp', status: 'optional', description: 'Photograph of the home or housewarming celebration.' },
-  firstVehicle: { path: 'assets/first-vehicle.webp', status: 'optional', description: 'Illustration of a decorated family car or bike.' },
-  vehiclePhoto: { path: 'assets/vehicle-photo.webp', status: 'optional', description: 'Photograph of the couple with their first vehicle.' },
-  familyPhoto: { path: 'assets/family-photo.webp', status: 'optional', description: 'Family memories photograph (used in Countless Little Memories).' },
-  lifetime: { path: 'assets/lifetime.webp', status: 'optional', description: 'Optional background illustration for the time-together counter.' },
-  couplePhoto: { path: 'assets/couple-photo.webp', status: 'optional', description: 'Current portrait of the couple for the counter background.' },
-  letterArt: { path: 'assets/letter.webp', status: 'optional', description: 'Optional floral paper/envelope art accent for the final letter.' }
-};
-
-window.celebrationConfig = {
-  // --- Show gentle filename hints inside missing-photo heirloom plates ---
-  // Set to false before publishing if any optional photo is still omitted.
-  showPlaceholderHints: true,
-
-  // --- Sample Couple Details (replace with actual couple information) ---
+  /* --------------------------------------------------------------------------
+   * 2. Couple & Ceremony Core Details
+   * ------------------------------------------------------------------------ */
   couple: {
-    brideName: 'Meera',          // Sample name
-    groomName: 'Arjun',          // Sample name
-    initials: 'M & A',           // Displayed on the wax seal (auto-derived if blank)
-    weddingDateTime: '2001-11-25T10:30:00', // Local wall-clock time in `timezone` below (ISO without offset)
-    timezone: 'Asia/Kolkata',    // IANA timezone for anniversary boundary accuracy
-    weddingDateLabel: '25 November 2001',
-    weddingLocation: 'Jaipur, Rajasthan'    // Leave empty '' to hide location
+    groomShort: 'Arjun',
+    brideShort: 'Sravani',
+    groomFull: 'Arjun Varma',
+    brideFull: 'Sravani Rao',
+    monogram: 'A & S',
+    displayNames: 'Arjun & Sravani',
+    groomRelationLine: 'Son of Mr. Srinivas Varma & Mrs. Lakshmi Varma',
+    brideRelationLine: 'Daughter of Mr. Ramesh Rao & Mrs. Padma Rao',
+    groomIntro: 'Grounded in tradition with a quiet warmth and laughter that lights up every room.',
+    brideIntro: 'Graceful, kind-hearted, and radiant — bringing joy and melody to every gathering.',
+    /**
+     * Exact wedding muhurtham in Indian Standard Time (+05:30).
+     * Used by the live countdown timer and "Add to Calendar" export.
+     */
+    weddingDateISO: '2027-02-14T10:30:00+05:30',
+    timezone: 'Asia/Kolkata',
+    weddingDateLabel: '14 February 2027',
+    weddingTimeLabel: '10:30 AM IST (Muhurtham)',
+    cityLabel: 'Vijayawada, Andhra Pradesh',
+    unionQuote: 'Two souls chosen by destiny, blessed by tradition, united forever.'
   },
 
-  // --- Scene 1: Opening Union ---
+  /* --------------------------------------------------------------------------
+   * 3. Opening Cinematic Experience (Royal Doors)
+   * ------------------------------------------------------------------------ */
   opening: {
-    illustration: 'assets/Gemini_Generated_Image_ff5674af14635a3d.png',
-    video: 'assets/Animating_wedding_illustration_h\u2026_c3f9d934_1080p.mp4',
-    // Time (in seconds) into the 4.011s video when the hands join and fireworks ignite.
-    // Set to null to trigger fireworks strictly on the video `ended` event.
-    // Adjusted during visual inspection of the video frames.
-    fireworksTriggerSeconds: null,
-    promptTop: 'Every beautiful journey begins with a moment...',
-    promptAction: 'Tap to unite two souls',
-    // Normalized coordinates of the gap between the bride's and groom's hands
-    glowAnchor: { x: 50, y: 39.2 }
+    topLine: 'Together with our families',
+    monogram: 'A & S',
+    bottomLine: 'You are cordially invited',
+    buttonLabel: 'Open Invitation',
+    doorPanelImage: 'assets/images/royal-door-panel.svg',
+    mandapRevealImage: 'assets/images/mandap-reveal.svg'
   },
 
-  // --- Scene 2: Fireworks Celebration ---
-  fireworks: {
-    durationMs: 6200,            // Total celebration duration (recommended 5000–7000ms)
-    revealStartsAtRatio: 0.76    // Begin revealing wedding photo beneath dying sparks at ~76%
+  /* --------------------------------------------------------------------------
+   * 4. Main Wedding Announcement (Hero)
+   * ------------------------------------------------------------------------ */
+  hero: {
+    tagline: 'Two hearts. Two families. One beautiful beginning.',
+    coupleTitle: 'Arjun & Sravani',
+    dateText: '14 February 2027',
+    locationText: 'Vijayawada, Andhra Pradesh',
+    image: 'assets/images/hero-couple.jpg',
+    scrollHint: 'Scroll to celebrate'
   },
 
-  // --- Optional Audio Settings ---
-  // Only add a real file path that exists in /assets. Leave null to avoid broken requests.
-  audio: {
-    enabledByDefault: true,      // Video's own embedded audio track plays after tap unless muted
-    fireworksSrc: null,          // e.g. 'assets/fireworks-crackers.mp3' (not supplied)
-    ambientSrc: null             // e.g. 'assets/shehnai-soft.mp3' (not supplied)
+  /* --------------------------------------------------------------------------
+   * 5. Divine Blessings
+   * ------------------------------------------------------------------------ */
+  blessings: {
+    teluguHeading: 'శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు',
+    message:
+      'With the blessings of the Almighty and our beloved elders, we invite you to celebrate the beginning of our new journey.',
+    subNote: 'Subhamastu · May every step ahead be auspicious',
+    ganeshaImage: 'assets/images/ganesha-blessing.svg',
+    sacredUnionAccent: 'assets/images/sacred-union.png'
   },
 
-  // --- Scene 3: Where It All Began ---
-  wedding: {
-    photo: 'assets/wedding-photo.webp',
-    frameOverlay: 'assets/wedding-frame.webp',
-    quote: ['Seven steps.', 'Two souls.', 'One lifetime.'],
-    buttonLabel: 'Discover Our Journey'
+  /* --------------------------------------------------------------------------
+   * 6. Meet the Bride & Groom
+   * ------------------------------------------------------------------------ */
+  coupleSection: {
+    eyebrow: 'The Wedding Couple',
+    title: 'Meet the Bride & Groom',
+    groomLabel: 'The Groom',
+    brideLabel: 'The Bride',
+    groomImage: 'assets/images/groom-portrait.jpg',
+    brideImage: 'assets/images/bride-portrait.jpg',
+    transitionLine: 'Two journeys converging into one eternal bond'
   },
 
-  // --- Scene 4: Chapters of Married Life ---
-  // Only milestones with `enabled: true` appear. Reorder or add new entries freely.
-  // Supported animationType values: 'cradle' | 'doors' | 'reveal' | 'album' | 'fade'
-  milestones: [
-    {
-      id: 'little-blessing',
-      enabled: true,
-      chapterLabel: 'Chapter I',
-      title: 'Our Little Blessing',
-      date: '14 August 2004',
-      shortDescription: 'The day our home learned the sweetest new melody.',
-      message: 'When little Aarav arrived in our arms, our world grew infinitely softer, brighter, and fuller. Every sleepless night turned into a story we still smile about.',
-      subjectName: 'Aarav',
-      illustration: 'assets/baby-cradle.webp',
-      photos: [
-        { src: 'assets/child-photo.webp', caption: 'Our precious little blessing — Aarav' }
-      ],
-      tapHint: 'Tap to gently rock the cradle',
-      animationType: 'cradle'
+  /* --------------------------------------------------------------------------
+   * 7. Meet Our Families
+   * ------------------------------------------------------------------------ */
+  families: {
+    eyebrow: 'With Love & Gratitude',
+    title: 'Meet Our Families',
+    subtitle: 'A wedding is not only the union of two souls, but the coming together of two loving families.',
+    groomFamily: {
+      sideLabel: "The Groom's Family",
+      familyName: 'The Varma Family',
+      parents: 'Mr. Srinivas Varma & Mrs. Lakshmi Varma',
+      message:
+        'With overflowing hearts and gratitude, we warmly welcome Sravani into our home and invite you to shower our children with your blessings as they begin this sacred chapter together.',
+      image: 'assets/images/groom-family-folio.svg',
+      hostedBy: 'Vijayawada · Andhra Pradesh'
     },
-    {
-      id: 'dream-home',
-      enabled: true,
-      chapterLabel: 'Chapter II',
-      title: 'Our Dream Home',
-      date: '18 October 2009',
-      shortDescription: 'Mango leaves on the doorway, warmth in every corner.',
-      message: 'Brick by brick and prayer by prayer, we built more than a house. We built a sanctuary of morning chai, festive diyas, and laughter echoing through the courtyard.',
-      illustration: 'assets/home-door.webp',
-      photos: [
-        { src: 'assets/home-photo.webp', caption: 'Griha Pravesh — the doors to our forever home' }
-      ],
-      tapHint: 'Tap to open the doors',
-      animationType: 'doors'
-    },
-    {
-      id: 'first-ride',
-      enabled: true,
-      chapterLabel: 'Chapter III',
-      title: 'Our First Ride',
-      date: '22 March 2012',
-      shortDescription: 'Marigold garlands, open windows, and endless highways.',
-      message: 'Adorned with marigold garlands and a fresh vermilion swastik, our first family car carried us through monsoon drives, weekend temples, and countless road-trip songs.',
-      illustration: 'assets/first-vehicle.webp',
-      photos: [
-        { src: 'assets/vehicle-photo.webp', caption: 'First drive home after the puja' }
-      ],
-      tapHint: 'Tap to reveal our first ride',
-      animationType: 'reveal'
-    },
-    {
-      id: 'little-memories',
-      enabled: true,
-      chapterLabel: 'Chapter IV',
-      title: 'Countless Little Memories',
-      date: 'Through Every Season',
-      shortDescription: 'Festivals, quiet evenings, journeys, and shared laughter.',
-      message: 'Between the grand milestones lived a thousand smaller miracles — Diwali balconies glowing with diyas, unexpected rains, family reunions, and hands held tightly through every season.',
-      illustration: 'assets/family-photo.webp',
-      photos: [
-        { src: 'assets/family-photo.webp', caption: 'Diwali evenings and family laughter' },
-        { src: 'assets/couple-photo.webp', caption: 'Quiet walks, still side by side' },
-        { src: 'assets/wedding-photo.webp', caption: 'Where every chapter first began' }
-      ],
-      tapHint: 'Tap to open the memory album',
-      animationType: 'album'
-    },
-    // Example custom milestone (disabled by default — set enabled: true to include)
-    {
-      id: 'first-anniversary',
-      enabled: false,
-      chapterLabel: 'Chapter V',
-      title: 'Our First Anniversary',
-      date: '25 November 2002',
-      shortDescription: 'A year of learning the rhythm of one shared life.',
-      message: 'One full turn of the seasons later, we discovered that home was never a place — it was wherever the other was standing.',
-      illustration: 'assets/couple-photo.webp',
-      photos: [
-        { src: 'assets/couple-photo.webp', caption: 'Celebrating our very first year' }
-      ],
-      tapHint: 'Tap to open this memory',
-      animationType: 'fade'
+    brideFamily: {
+      sideLabel: "The Bride's Family",
+      familyName: 'The Rao Family',
+      parents: 'Mr. Ramesh Rao & Mrs. Padma Rao',
+      message:
+        'Nothing brings greater joy than seeing our cherished daughter step into a lifetime of love with Arjun. Your gracious presence and blessings will make this celebration truly unforgettable.',
+      image: 'assets/images/bride-family-folio.svg',
+      hostedBy: 'Vijayawada · Andhra Pradesh'
     }
-  ],
-
-  // --- Scene 5: Cumulative Time Together ---
-  counter: {
-    heading: 'Every Second, Together',
-    backgroundCouplePhoto: 'assets/couple-photo.webp',
-    backgroundArt: 'assets/lifetime.webp',
-    closingLine: 'And after all this time, our story is still being written...',
-    buttonLabel: 'One Last Surprise'
   },
 
-  // --- Scene 6: Letter From the Heart ---
-  letter: {
-    envelopePrompt: 'A little something from the heart...',
-    envelopeAction: 'Tap to open',
-    artOverlay: 'assets/letter.webp',
-    greeting: 'My Dearest,',
-    paragraphs: [
-      'From the day we took those seven steps together, life has given us so many beautiful chapters.',
-      'We welcomed new dreams, celebrated little victories, faced difficult days and created countless memories.',
-      'Through every joy and every challenge, we had something precious — each other.',
-      'Looking back, every milestone has one thing in common: we experienced it together.',
-      'And if I could choose again, I would still choose you.',
-      'Happy Anniversary.'
-    ],
-    signOff: 'Forever yours,',
-    anniversaryGreeting: 'Happy Wedding Anniversary'
+  /* --------------------------------------------------------------------------
+   * 8. Our Beautiful Moments (6-Photo Editorial Gallery + Lightbox)
+   * ------------------------------------------------------------------------ */
+  gallery: {
+    eyebrow: 'Captured Forever',
+    title: 'Our Beautiful Moments',
+    subtitle: 'Quiet smiles, sacred vows, and sunlit afternoons on our road to forever.',
+    items: [
+      {
+        src: 'assets/images/hero-couple.jpg',
+        alt: 'Arjun and Sravani traditional portrait in a heritage palace courtyard',
+        category: 'Traditional Portrait',
+        caption: 'Grace carved in stone, love written in gold.',
+        layout: 'wide'
+      },
+      {
+        src: 'assets/images/gallery-2-engagement.jpg',
+        alt: 'Engagement ring exchange close-up with henna hands and glowing diyas',
+        category: 'Engagement Moment',
+        caption: 'The promise of forever, sealed in a quiet heartbeat.',
+        layout: 'wide'
+      },
+      {
+        src: 'assets/images/groom-portrait.jpg',
+        alt: 'Portrait of groom Arjun Varma in a sunlit heritage corridor',
+        category: 'The Groom',
+        caption: 'Warmth, tradition, and a quiet smile awaiting forever.',
+        layout: 'tall'
+      },
+      {
+        src: 'assets/images/bride-portrait.jpg',
+        alt: 'Portrait of bride Sravani Rao in maroon Kanjeevaram silk and jasmine',
+        category: 'The Bride',
+        caption: 'Adorned in crimson silk, temple gold, and blooming jasmine.',
+        layout: 'tall'
+      },
+      {
+        src: 'assets/images/sacred-union.png',
+        alt: 'Traditional wedding illustration of knotted silk dupattas and brass bells',
+        category: 'Sacred Union',
+        caption: 'Two hearts knotted gently beneath auspicious temple bells.',
+        layout: 'tall'
+      },
+      {
+        src: 'assets/images/mandap-reveal.svg',
+        alt: 'Golden decorated South Indian wedding mandap illustration',
+        category: 'The Mandap',
+        caption: 'Jasmine curtains, glowing lamps, and sacred golden dawn.',
+        layout: 'wide'
+      }
+    ]
   },
 
-  // --- Sharing ---
-  share: {
-    message: 'Celebrating the beautiful wedding journey of Meera & Arjun. Tap to experience their interactive anniversary story:'
+  /* --------------------------------------------------------------------------
+   * 9. Wedding Celebrations (Vertical Themed Timeline)
+   * ------------------------------------------------------------------------ */
+  events: {
+    eyebrow: 'The Festivities',
+    title: 'Wedding Celebrations',
+    subtitle: 'Three unforgettable days of tradition, music, color, and sacred blessings.',
+    items: [
+      {
+        id: 'haldi',
+        theme: 'haldi',
+        name: 'Haldi Ceremony',
+        date: '12 February 2027',
+        time: '10:00 AM',
+        isoStart: '2027-02-12T10:00:00+05:30',
+        durationMinutes: 150,
+        subtitle: 'Blessings in golden turmeric & sunlit marigolds',
+        description:
+          'An intimate morning ritual filled with warm laughter, aromatic turmeric, marigold showers, and traditional folk songs.',
+        dressCode: 'Shades of Turmeric Yellow & Ivory',
+        venueNote: 'Lotus Courtyard, Grand Royal Convention Hall',
+        image: 'assets/images/event-haldi.svg'
+      },
+      {
+        id: 'mehendi',
+        theme: 'mehendi',
+        name: 'Mehendi Ceremony',
+        date: '12 February 2027',
+        time: '5:00 PM',
+        isoStart: '2027-02-12T17:00:00+05:30',
+        durationMinutes: 180,
+        subtitle: 'Emerald drapes, fragrant henna & evening melody',
+        description:
+          'Celebrate love adorned in intricate henna patterns amidst lush emerald hangings, jasmine garlands, and brass lanterns.',
+        dressCode: 'Emerald Green, Teal & Festive Silk',
+        venueNote: 'Garden Pavilion, Grand Royal Convention Hall',
+        image: 'assets/images/event-mehendi.svg'
+      },
+      {
+        id: 'sangeet',
+        theme: 'sangeet',
+        name: 'Sangeet Night',
+        date: '13 February 2027',
+        time: '7:00 PM',
+        isoStart: '2027-02-13T19:00:00+05:30',
+        durationMinutes: 240,
+        subtitle: 'A shimmering night of music, dance & celebration',
+        description:
+          'Both families take the stage under warm purple and golden chandelier light for soulful performances and joyful dancing.',
+        dressCode: 'Royal Plum, Gold & Cocktail Ethnic',
+        venueNote: 'Darbar Ballroom, Grand Royal Convention Hall',
+        image: 'assets/images/event-sangeet.svg'
+      },
+      {
+        id: 'wedding',
+        theme: 'wedding',
+        name: 'Wedding Ceremony',
+        date: '14 February 2027',
+        time: '10:30 AM',
+        isoStart: '2027-02-14T10:30:00+05:30',
+        durationMinutes: 180,
+        subtitle: 'Sacred Muhurtham beneath the golden temple mandap',
+        description:
+          'Witness the timeless Telugu wedding rituals — Jeelakarra Bellam, Mangalsutra Dharana, and Talambralu — surrounded by jasmine and nadaswaram melodies.',
+        dressCode: 'Traditional Kanjeevaram Silk & Pattu Pancha',
+        venueNote: 'Main Temple Mandap, Grand Royal Convention Hall',
+        image: 'assets/images/event-wedding.svg'
+      },
+      {
+        id: 'reception',
+        theme: 'reception',
+        name: 'Reception',
+        date: '14 February 2027',
+        time: '7:00 PM',
+        isoStart: '2027-02-14T19:00:00+05:30',
+        durationMinutes: 210,
+        subtitle: 'An evening of ivory candlelight, blessings & grand feast',
+        description:
+          'Join the newlyweds for heartfelt congratulations, portraits, and an opulent traditional & royal banquet.',
+        dressCode: 'Ivory, Champagne Gold & Formal Traditional',
+        venueNote: 'Imperial Banquet Hall, Grand Royal Convention Hall',
+        image: 'assets/images/event-reception.svg'
+      }
+    ]
+  },
+
+  /* --------------------------------------------------------------------------
+   * 10. Wedding Countdown (IST)
+   * ------------------------------------------------------------------------ */
+  countdown: {
+    eyebrow: 'The Auspicious Moment',
+    heading: 'Counting down to forever',
+    subtext: '14 February 2027 · 10:30 AM IST · Vijayawada',
+    completedTitle: 'The sacred celebration has begun',
+    completedMessage:
+      'Thank you for being a cherished part of Arjun & Sravani’s forever journey.'
+  },
+
+  /* --------------------------------------------------------------------------
+   * 11. Wedding Venue & Actions
+   * ------------------------------------------------------------------------ */
+  venue: {
+    eyebrow: 'Where We Gather',
+    name: 'Grand Royal Convention Hall',
+    city: 'Vijayawada, Andhra Pradesh',
+    addressLine: 'MG Road Heritage Enclave, Vijayawada, Andhra Pradesh 520010 (Demo Address)',
+    landmark: 'Opposite Krishna Riverfront Gardens · Valet parking available',
+    image: 'assets/images/venue-hall.svg',
+    /**
+     * Clearly marked demo Google Maps destination.
+     * Replace with the customer's exact Google Maps place URL before publishing.
+     */
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Vijayawada+Andhra+Pradesh+India',
+    mapsIsDemo: true,
+    mapsDemoNotice: 'Demo destination: points to Vijayawada, Andhra Pradesh until the final venue pin is configured.',
+    calendarTitle: 'Wedding of Arjun & Sravani',
+    calendarDescription:
+      'You are warmly invited to the wedding ceremony of Arjun Varma & Sravani Rao. Muhurtham at 10:30 AM IST, followed by traditional feast.',
+    calendarLocation: 'Grand Royal Convention Hall, Vijayawada, Andhra Pradesh',
+    shareTitle: 'Arjun & Sravani — Wedding Invitation',
+    shareText:
+      'With the blessings of our families, you are cordially invited to celebrate the wedding of Arjun & Sravani on 14 February 2027 in Vijayawada.'
+  },
+
+  /* --------------------------------------------------------------------------
+   * 12. Traditional Printable Wedding Card
+   * ------------------------------------------------------------------------ */
+  weddingCard: {
+    eyebrow: 'A Keepsake Invitation',
+    title: 'Traditional Wedding Card',
+    envelopePrompt: 'Scroll gently or tap the golden seal to unveil the invitation card',
+    headingTelugu: 'శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు',
+    cardIntro: 'Cordially invite your gracious presence and blessings on the auspicious occasion of the marriage of',
+    /**
+     * Path to a pre-designed customer PDF or high-res PNG inside `assets/cards/`.
+     * Leave `usePrebuiltFile: false` to dynamically render & download a crisp
+     * 1400×2000 printable PNG card straight from the details in this config.js!
+     * Set `usePrebuiltFile: true` and provide `prebuiltFile` to download your
+     * custom designer PDF/PNG directly.
+     */
+    usePrebuiltFile: false,
+    prebuiltFile: 'assets/cards/arjun-sravani-wedding-card.svg',
+    downloadFilename: 'Arjun-and-Sravani-Wedding-Invitation.png',
+    downloadLabel: 'Download Wedding Card',
+    whatsappLabel: 'Share on WhatsApp',
+    whatsappMessage:
+      'With the blessings of our elders, you are cordially invited to the wedding of Arjun Varma & Sravani Rao on 14 February 2027 at Grand Royal Convention Hall, Vijayawada. View our digital invitation:'
+  },
+
+  /* --------------------------------------------------------------------------
+   * 13. Grand Finale
+   * ------------------------------------------------------------------------ */
+  finale: {
+    image: 'assets/images/hero-couple.jpg',
+    message: 'Your presence will make our celebration complete.',
+    signOff: 'With love, Arjun & Sravani',
+    subDate: '14 February 2027 · Vijayawada',
+    replayLabel: 'Replay Invitation'
+  },
+
+  /* --------------------------------------------------------------------------
+   * 14. Audio Settings
+   * ------------------------------------------------------------------------ */
+  audio: {
+    /**
+     * Optional local audio assets inside `assets/audio/`.
+     * When left `null`, the site uses a carefully crafted Web Audio API
+     * synthesizer that produces:
+     *   - A resonant traditional brass temple bell upon opening the doors
+     *   - Soft ambient Indian instrumental wedding music (tanpura drone +
+     *     gentle flute/veena melody in auspicious Raga Mohanam)
+     * To use recorded royalty-free MP3 tracks instead, place them in
+     * `assets/audio/` and set their paths below.
+     */
+    bellSrc: null,      // e.g. 'assets/audio/temple-bell.mp3'
+    musicSrc: null,     // e.g. 'assets/audio/wedding-flute-veena.mp3'
+    volume: 0.42,
+    startAfterOpen: true
+  },
+
+  /* --------------------------------------------------------------------------
+   * 15. Optional Video Background / Reel (for commercial upgrades)
+   * ------------------------------------------------------------------------ */
+  videos: {
+    unionPreview: 'assets/videos/union-preview.mp4'
   }
 };

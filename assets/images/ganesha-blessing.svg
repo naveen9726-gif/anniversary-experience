@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Lord Ganesha auspicious sacred illustration">
+  <defs>
+    <linearGradient id="gGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A7214"/>
+      <stop offset="45%" stop-color="#D4AF37"/>
+      <stop offset="75%" stop-color="#EED274"/>
+      <stop offset="100%" stop-color="#8B630E"/>
+    </linearGradient>
+    <radialGradient id="gAura" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#F6E3A3" stop-opacity="0.5"/>
+      <stop offset="65%" stop-color="#D4AF37" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#FFF8E7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm Ivory Ground -->
+  <rect width="400" height="400" fill="#FFF8E7"/>
+  <circle cx="200" cy="190" r="172" fill="url(#gAura)"/>
+
+  <!-- Subtle Sacred Halo Ring -->
+  <g transform="translate(200 186)" fill="none" stroke="url(#gGold)">
+    <circle r="138" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.6"/>
+    <circle r="126" stroke-width="1.8" opacity="0.72"/>
+    <circle r="114" stroke-width="0.8" opacity="0.45"/>
+  </g>
+
+  <!-- Graceful Stylized South Indian Line-Art Lord Ganesha -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Ornate Crown (Kireetam) -->
+    <path d="M168 122 C175 88 186 70 200 58 C214 70 225 88 232 122 Z" stroke="url(#gGold)" stroke-width="3.2" fill="#FFF3CF" fill-opacity="0.55"/>
+    <path d="M174 114 Q200 100 226 114" stroke="#650D1B" stroke-width="2.2"/>
+    <path d="M181 98 Q200 88 219 98" stroke="url(#gGold)" stroke-width="2"/>
+    <circle cx="200" cy="52" r="5" fill="#650D1B"/>
+
+    <!-- Left & Right Ears -->
+    <path d="M164 134 C122 126 102 152 106 184 C109 208 134 214 156 202" stroke="#650D1B" stroke-width="3"/>
+    <path d="M156 146 C132 142 120 160 123 180 C125 192 138 197 152 190" stroke="url(#gGold)" stroke-width="1.7"/>
+
+    <path d="M236 134 C278 126 298 152 294 184 C291 208 266 214 244 202" stroke="#650D1B" stroke-width="3"/>
+    <path d="M244 146 C268 142 280 160 277 180 C275 192 262 197 248 190" stroke="url(#gGold)" stroke-width="1.7"/>
+
+    <!-- Forehead & Sacred Tilak -->
+    <path d="M162 132 Q200 116 238 132" stroke="#650D1B" stroke-width="3"/>
+    <path d="M192 130 Q200 144 208 130" stroke="#650D1B" stroke-width="2.2"/>
+    <circle cx="200" cy="136" r="3" fill="#650D1B"/>
+
+    <!-- Serene Eyes -->
+    <path d="M174 158 Q182 152 190 158" stroke="#650D1B" stroke-width="2.2"/>
+    <path d="M210 158 Q218 152 226 158" stroke="#650D1B" stroke-width="2.2"/>
+
+    <!-- Graceful Curved Trunk (Vamamukhi — auspicious left curve) -->
+    <path d="M190 166 C188 196 196 226 174 236 C160 242 148 232 154 218 C158 210 168 211 169 220" stroke="#650D1B" stroke-width="3.6"/>
+    <path d="M212 166 C216 202 214 244 179 252 C152 258 135 239 142 218" stroke="#650D1B" stroke-width="2.6"/>
+    <!-- Sacred Gold Bands on Trunk -->
+    <path d="M189 182 Q200 185 212 182" stroke="url(#gGold)" stroke-width="1.6"/>
+    <path d="M187 198 Q199 201 212 197" stroke="url(#gGold)" stroke-width="1.6"/>
+
+    <!-- Tusks -->
+    <path d="M178 188 L168 196" stroke="#D4AF37" stroke-width="2.4"/>
+    <path d="M222 188 L234 195" stroke="#D4AF37" stroke-width="2.4"/>
+
+    <!-- Gentle Broad Shoulders & Seated Form -->
+    <path d="M164 214 C132 230 120 264 128 294 C136 312 164 316 200 316 C236 316 264 312 272 294 C280 264 268 230 236 214" stroke="#650D1B" stroke-width="2.8" fill="#FBEFC7" fill-opacity="0.32"/>
+
+    <!-- Sacred Necklace / Haram -->
+    <path d="M162 222 Q200 262 238 222" stroke="url(#gGold)" stroke-width="2.6"/>
+    <circle cx="200" cy="250" r="4" fill="#D4AF37"/>
+
+    <!-- Blooming Lotus Seat -->
+    <g transform="translate(200 326)" stroke="#650D1B" stroke-width="2" fill="#F4DF9B" fill-opacity="0.45">
+      <path d="M0 -18 C-14 -8 -18 12 0 18 C18 12 14 -8 0 -18 Z"/>
+      <path d="M-12 -12 C-34 -10 -44 6 -28 18 C-14 18 -4 6 -12 -12 Z"/>
+      <path d="M12 -12 C34 -10 44 6 28 18 C14 18 4 6 12 -12 Z"/>
+      <path d="M-32 -2 C-58 -6 -74 6 -56 18 C-40 20 -26 12 -32 -2 Z"/>
+      <path d="M32 -2 C58 -6 74 6 56 18 C40 20 26 12 32 -2 Z"/>
+    </g>
+    <path d="M110 348 Q200 362 290 348" stroke="url(#gGold)" stroke-width="2.2"/>
+  </g>
+</svg>

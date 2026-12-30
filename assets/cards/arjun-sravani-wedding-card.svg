@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1680" role="img" aria-label="Arjun and Sravani Printable Traditional Wedding Card">
+  <rect width="1200" height="1680" fill="#FFF8E7"/>
+  <rect x="44" y="44" width="1112" height="1592" rx="18" fill="none" stroke="#650D1B" stroke-width="6"/>
+  <rect x="68" y="68" width="1064" height="1544" rx="12" fill="none" stroke="#D4AF37" stroke-width="3"/>
+  <rect x="84" y="84" width="1032" height="1512" rx="8" fill="none" stroke="#9D7B1D" stroke-width="1.2" stroke-dasharray="4 6"/>
+  <text x="600" y="210" text-anchor="middle" font-family="'Noto Serif Telugu', Georgia, serif" font-size="40" font-weight="600" fill="#650D1B">శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు</text>
+  <text x="600" y="280" text-anchor="middle" font-family="sans-serif" font-size="20" letter-spacing="8" fill="#9D7B1D">WEDDING INVITATION</text>
+  <line x1="340" y1="316" x2="860" y2="316" stroke="#D4AF37" stroke-width="2"/>
+  <text x="600" y="400" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#634147">With the blessings of the Almighty and our beloved elders,</text>
+  <text x="600" y="442" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#634147">we cordially invite you to celebrate the marriage of</text>
+  <text x="600" y="600" text-anchor="middle" font-family="Georgia, serif" font-size="88" fill="#650D1B">Arjun Varma</text>
+  <text x="600" y="655" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#634147">Son of Mr. Srinivas Varma &amp; Mrs. Lakshmi Varma</text>
+  <text x="600" y="750" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="56" fill="#D4AF37">&amp;</text>
+  <text x="600" y="860" text-anchor="middle" font-family="Georgia, serif" font-size="88" fill="#650D1B">Sravani Rao</text>
+  <text x="600" y="915" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#634147">Daughter of Mr. Ramesh Rao &amp; Mrs. Padma Rao</text>
+  <line x1="250" y1="990" x2="950" y2="990" stroke="#D4AF37" stroke-width="2"/>
+  <text x="600" y="1055" text-anchor="middle" font-family="sans-serif" font-size="22" letter-spacing="7" fill="#12372A" font-weight="600">SHUBHA MUHURTHAM</text>
+  <text x="600" y="1125" text-anchor="middle" font-family="Georgia, serif" font-size="46" font-weight="600" fill="#650D1B">Sunday, 14 February 2027 · 10:30 AM IST</text>
+  <text x="600" y="1215" text-anchor="middle" font-family="sans-serif" font-size="23" fill="#2B1418">Haldi: 12 Feb, 10:00 AM  ·  Mehendi: 12 Feb, 5:00 PM</text>
+  <text x="600" y="1260" text-anchor="middle" font-family="sans-serif" font-size="23" fill="#2B1418">Sangeet: 13 Feb, 7:00 PM  ·  Reception: 14 Feb, 7:00 PM</text>
+  <line x1="250" y1="1325" x2="950" y2="1325" stroke="#D4AF37" stroke-width="2"/>
+  <text x="600" y="1395" text-anchor="middle" font-family="sans-serif" font-size="20" letter-spacing="7" fill="#9D7B1D">VENUE</text>
+  <text x="600" y="1455" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="600" fill="#650D1B">Grand Royal Convention Hall</text>
+  <text x="600" y="1505" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#634147">Vijayawada, Andhra Pradesh</text>
+</svg>
